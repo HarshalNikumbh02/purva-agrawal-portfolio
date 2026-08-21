@@ -35,12 +35,9 @@ def get_stats():
 
 @app.post("/api/contact")
 def handle_contact(form: ContactForm):
-    # USE YOUR ACTUAL GMAIL HERE
     sender_email = "purvaagrawal48@gmail.com" 
-    
-    # USE THE 16-CHARACTER APP PASSWORD YOU JUST GENERATED
-    sender_password = "zgkkphcmqkkeltrs" 
-    
+    sender_password = os.environ.get("zgkkphcmqkkeltrs")
+
     receiver_email = "purvaagrawal48@gmail.com"
 
     msg = MIMEMultipart()
