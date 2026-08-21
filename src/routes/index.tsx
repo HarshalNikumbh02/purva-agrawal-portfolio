@@ -165,11 +165,13 @@ function Index() {
     setStatusText("Sending...");
 
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, email, message }),
+      // 👇 CHANGE THIS LINE TO USE THE FULL URL 👇
+      const res = await fetch('http://127.0.0.1:3000/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message })
       });
+      
       const data = await res.json();
       setStatusText(data.message);
       setTimeout(() => {
@@ -467,13 +469,13 @@ function Index() {
             </h2>
           </Reveal>
           <Reveal delay={100}>
-            <a
-              href="mailto:purvaagrawal48@gmail.com"
-              className="group mt-9 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-accent-foreground transition-transform hover:-translate-y-0.5"
+            <button
+              onClick={() => setIsModalOpen(true)}
+              className="group mt-9 inline-flex items-center gap-2 rounded-full bg-accent px-7 py-3.5 text-sm font-medium text-accent-foreground transition-transform hover:-translate-y-0.5 cursor-pointer"
             >
               Email Me
               <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
+            </button>
           </Reveal>
           <Reveal delay={160}>
             <ul className="mt-12 grid gap-4 border-t border-border pt-8 sm:grid-cols-3">

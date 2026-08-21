@@ -3,10 +3,19 @@ from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 import os
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allows requests from any frontend port/IP
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 class ContactForm(BaseModel):
     name: str
@@ -23,11 +32,33 @@ def get_stats():
 
 @app.post("/api/contact")
 def handle_contact(form: ContactForm):
-    # For now, it prints to your Python terminal so you can see it!
-    print(f"New message received from {form.name} ({form.email}): {form.message}")
+    # USE YOUR ACTUAL GMAIL HERE
+    sender_email = "purvaagrawal48@gmail.com" 
     
-    # Send a success response back to React
-    return {"status": "success", "message": "Thank you! Your message has been sent."}
+    # USE THE 16-CHARACTER APP PASSWORD YOU JUST GENERATED
+    sender_password = "zgkkphcmqkkeltrs" 
+    
+    receiver_email = "purvaagrawal48@gmail.com"
+
+    msg = MIMEMultipart()
+    msg["From"] = sender_email
+    msg["To"] = receiver_email
+    msg["Subject"] = f"New Portfolio Message from {form.name}"
+
+    body = f"Name: {form.name}\nEmail: {form.email}\n\nMessage:\n{form.message}"
+    msg.attach(MIMEText(body, "plain"))
+
+    try:
+        server = smtplib.SMTP("smtp.gmail.com", 587)
+        server.starttls()
+        # Login using your email and the App Password
+        server.login(sender_email, sender_password)
+        server.sendmail(sender_email, receiver_email, msg.as_string())
+        server.quit()
+        return {"status": "success", "message": "Thank you! Your message has been emailed to Purva."}
+    except Exception as e:
+        print(f"SMTP Error: {e}")
+        return {"status": "error", "message": "Failed to send email."}
 
 @app.get("/api/resume")
 def download_resume():
