@@ -4,10 +4,14 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowDown, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Reveal } from "@/components/Reveal";
 import { ScreenPlaceholder } from "@/components/portfolio/ScreenPlaceholder";
-import screen1 from "@/assets/screen-1.png.asset.json";
-import screen2 from "@/assets/screen-2.png.asset.json";
-import screen3 from "@/assets/screen-3.png.asset.json";
-import screen4 from "@/assets/screen-4.png.asset.json";
+import screen1 from "@/assets/Registration.png";
+import screen2 from "@/assets/Best Seller.png";
+import screen3 from "@/assets/Search Bar.png";
+import screen4 from "@/assets/Product Details.png";
+import screen5 from "@/assets/Additional Info.png";
+import screen6 from "@/assets/Reasons to Love.png";
+import screen7 from "@/assets/Cart Drawer.png";
+import screen8 from "@/assets/Checkout.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -69,42 +73,75 @@ const SKILLS = [
 const CHAPTERS = [
   {
     n: "01",
-    name: "Registration",
-    does: "Gets a new shopper through sign-up without second-guessing a single field.",
-    laws: "Used Hick's Law, Law of Proximity, Visual Hierarchy, Jakob's Law, and Von Restorff Effect to simplify the form, organize content, and highlight the Submit action.",
-    impact:
-      "Improved clarity, usability, and focus, making registration faster and easier to complete.",
-    src: screen1.url,
-    file: "screen-1-registration.png",
+    name: "Registration Screen",
+    shortName: "Registration",
+    law: "Hick's Law",
+    description:
+      "A simplified single-input sign-up paired with clear, upfront value propositions minimizes decision time and reduces cognitive load during onboarding.",
+    src: screen1,
   },
   {
     n: "02",
-    name: "Homepage / Best Sellers",
-    does: "Sets up the first impression and makes the hero products easy to compare at a glance.",
-    laws: "Used Hick's Law, Law of Proximity, Visual Hierarchy, Jakob's Law, and Von Restorff Effect to organize product details, improve scanning, and highlight key actions.",
-    impact: "Made product cards clearer, easier to compare, and faster to browse.",
-    src: screen2.url,
-    file: "screen-2-homepage.png",
+    name: "Best Sellers Section",
+    shortName: "Best Sellers",
+    law: "Hick's Law",
+    description:
+      "Replacing cluttered, multi-tier product grids with a clean horizontal filter bar and high-contrast cards speeds up browsing and reduces decision fatigue for shoppers.",
+    src: screen2,
   },
   {
     n: "03",
-    name: "Search & Discovery",
-    does: "Helps shoppers get from a vague intent to the right product in a couple of taps.",
-    laws: "Used Fitts's Law, Hick's Law, Law of Proximity, Jakob's Law, and Von Restorff Effect to make search easy to access, organize suggestions clearly, and highlight popular searches.",
-    impact:
-      "Made product discovery faster, search more intuitive, and navigation easier for users.",
-    src: screen3.url,
-    file: "screen-3-search.png",
+    name: "Search & Discovery Overlay",
+    shortName: "Search Bar",
+    law: "Recognition Rather Than Recall",
+    description:
+      "Replacing an intrusive, cluttered dropdown overlay with an integrated full-width search experience and visual category shortcuts enables faster recognition over recall, improving product discoverability.",
+    src: screen3,
   },
   {
     n: "04",
-    name: "Product Detail Page",
-    does: "Turns browsing into a decision — price, offers and Add to Cart where the thumb already is.",
-    laws: "Used Fitts's Law, Hick's Law, Law of Proximity, Visual Hierarchy, and Von Restorff Effect to make the Add to Cart button easy to reach, simplify size selection, and group price, offers, and product details logically.",
-    impact:
-      "Made the buying decision faster, product information easier to scan, and the key action impossible to miss.",
-    src: screen4.url,
-    file: "screen-4-pdp.png",
+    name: "Product Details Page (PDP)",
+    shortName: "Product Detail",
+    law: "Law of Proximity",
+    description:
+      "Structuring key product USPs into visual metric badges and creating clear spatial grouping between pricing, variants, and CTAs reduces visual friction and accelerates purchasing intent.",
+    src: screen4,
+  },
+  {
+    n: "05",
+    name: "Product Information Architecture",
+    shortName: "Additional Info",
+    law: "Progressive Disclosure",
+    description:
+      "Organizing extensive product details into structured, progressive accordions alongside a sticky action bar allows users to access critical information on demand without overwhelming the page hierarchy.",
+    src: screen5,
+  },
+  {
+    n: "06",
+    name: "Reasons to Love Section",
+    shortName: "Reasons to Love",
+    law: "Occam's Razor",
+    description:
+      "Consolidating repetitive, vertically stacked promotional banners into a unified, high-impact horizontal section removes visual redundancy, prevents scroll fatigue, and highlights key trust badges efficiently.",
+    src: screen6,
+  },
+  {
+    n: "07",
+    name: "Cart Drawer",
+    shortName: "Cart",
+    law: "Jakob's Law",
+    description:
+      "Prioritizing added items above promotional coupon cards aligns with standard e-commerce mental models, ensuring users instantly verify their order before progressing toward checkout.",
+    src: screen7,
+  },
+  {
+    n: "08",
+    name: "Checkout & Payment Flow",
+    shortName: "Checkout",
+    law: "Von Restorff Effect",
+    description:
+      "Highlighting a recommended payment method with visual contrast and an instant discount incentive guides attention to the fastest checkout path, reducing final transaction drop-off.",
+    src: screen8,
   },
 ];
 
@@ -382,7 +419,7 @@ function Index() {
             visual hierarchy.
           </Reveal>
 
-          <div className="mt-14 grid gap-10 lg:grid-cols-[180px_minmax(0,1fr)]">
+          <div className="mt-14 grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
             {/* Sticky chapter progress */}
             <aside className="hidden lg:block">
               <ol className="sticky top-32 space-y-3" aria-label="Case study chapters">
@@ -403,7 +440,7 @@ function Index() {
                           active === i ? "w-8 bg-accent" : "w-4 bg-border"
                         }`}
                       />
-                      {c.n} {c.name}
+                      {c.n} {c.shortName}
                     </a>
                   </li>
                 ))}
@@ -416,33 +453,41 @@ function Index() {
                   key={c.n}
                   as="article"
                   id={`chapter-${i + 1}`}
-                  className="shadow-card grid scroll-mt-32 gap-8 rounded-3xl border border-border bg-card p-6 sm:p-9 md:grid-cols-[minmax(0,1fr)_300px]"
+                  className="shadow-card grid scroll-mt-32 gap-8 rounded-3xl border border-border bg-card p-6 sm:p-9 md:grid-cols-[minmax(0,1fr)_340px]"
                 >
-                  <div>
-                    <div className="flex items-baseline gap-3">
-                      <span className="font-display text-sm font-bold text-accent">
-                        Chapter {c.n}
-                      </span>
-                      <span aria-hidden className="h-px flex-1 bg-border" />
+                  <div className="flex flex-col justify-between">
+                    <div>
+                      <div className="flex items-baseline gap-3">
+                        <span className="font-display text-sm font-bold text-accent">
+                          Chapter {c.n}
+                        </span>
+                        <span aria-hidden className="h-px flex-1 bg-border" />
+                      </div>
+                      
+                      <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{c.name}</h3>
+                      
+                      <div className="mt-4 inline-flex items-center rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold tracking-wide text-accent uppercase">
+                        {c.law}
+                      </div>
+
+                      <div className="mt-6">
+                        <dt className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                          Annotation & Design Rationale
+                        </dt>
+                        <dd className="mt-2 text-base leading-relaxed text-foreground">
+                          "{c.description}"
+                        </dd>
+                      </div>
                     </div>
-                    <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{c.name}</h3>
-                    <p className="mt-2 text-muted-foreground">{c.does}</p>
-                    <dl className="mt-6 space-y-5">
-                      <div>
-                        <dt className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
-                          UX Laws Applied
-                        </dt>
-                        <dd className="mt-2 text-sm leading-relaxed sm:text-base">{c.laws}</dd>
-                      </div>
-                      <div>
-                        <dt className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
-                          Impact
-                        </dt>
-                        <dd className="mt-2 text-sm leading-relaxed sm:text-base">{c.impact}</dd>
-                      </div>
-                    </dl>
                   </div>
-                  <ScreenPlaceholder src={c.src} label={c.name} />
+
+                  <div className="overflow-hidden rounded-2xl border border-border bg-background flex items-center justify-center p-2">
+                    <img
+                      src={c.src}
+                      alt={c.name}
+                      className="w-full h-auto max-h-[460px] object-contain rounded-xl"
+                    />
+                  </div>
                 </Reveal>
               ))}
             </div>
