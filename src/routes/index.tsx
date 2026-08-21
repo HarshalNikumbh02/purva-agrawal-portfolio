@@ -165,22 +165,34 @@ function Index() {
     setStatusText("Sending...");
 
     try {
-      // 👇 CHANGE THIS LINE TO USE THE FULL URL 👇
-      const res = await fetch('https://purva-agrawal-portfolio.onrender.com/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message })
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          access_key: "06784c9e-b5dc-4a33-bd00-e7a3c3fd0bee",
+          name: name,
+          email: email,
+          message: message,
+        }),
       });
       
       const data = await res.json();
-      setStatusText(data.message);
-      setTimeout(() => {
-        setIsModalOpen(false);
-        setStatusText("");
-        setName("");
-        setEmail("");
-        setMessage("");
-      }, 2000);
+      
+      if (data.success) {
+        setStatusText("Thank you! Your message has been emailed to Purva.");
+        setTimeout(() => {
+          setIsModalOpen(false);
+          setStatusText("");
+          setName("");
+          setEmail("");
+          setMessage("");
+        }, 2000);
+      } else {
+        setStatusText("Failed to send. Try again.");
+      }
     } catch (err) {
       setStatusText("Failed to send. Try again.");
     }
