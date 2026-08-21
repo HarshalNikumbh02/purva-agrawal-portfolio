@@ -166,7 +166,7 @@ function Index() {
 
     try {
       // 👇 CHANGE THIS LINE TO USE THE FULL URL 👇
-      const res = await fetch('http://127.0.0.1:3000/api/contact', {
+      const res = await fetch('https://purva-agrawal-portfolio.onrender.com/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, message })
@@ -188,7 +188,7 @@ function Index() {
   const { data: stats, isLoading } = useQuery({
     queryKey: ["stats-data"],
     queryFn: async () => {
-      const response = await fetch("/api/stats");
+      const response = await fetch('https://purva-agrawal-portfolio.onrender.com/api/stats');
       return response.json();
     },
   });
@@ -263,7 +263,7 @@ function Index() {
                 <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
               </a>
               <button
-                onClick={() => window.open("http://127.0.0.1:3000/api/resume", "_blank")}
+                onClick={() => window.open("https://purva-agrawal-portfolio.onrender.com/api/resume", "_blank")}
                 className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary cursor-pointer"
               >
                 Download Resume
