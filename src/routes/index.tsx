@@ -16,7 +16,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portfolio of Purva Agrawal, a junior UI/UX designer in Dhule, India — research-backed Figma interfaces, design systems and a full Aqualogica × KwikPass case study.",
+          "Portfolio of Purva Agrawal, a junior UI/UX designer in Pune, India — research-backed Figma interfaces, design systems and a full Aqualogica × KwikPass case study.",
       },
       { property: "og:title", content: "Purva Agrawal — Junior UI/UX Designer" },
       {
@@ -318,7 +318,7 @@ function Index() {
               </p>
             </Reveal>
             <Reveal delay={120} className="space-y-4">
-              <InfoRow label="Based in" value="Dhule, Maharashtra, India" />
+              <InfoRow label="Based in" value="Pune, Maharashtra, India" />
               <InfoRow label="Focus" value="Product UI, design systems, UX research" />
               <InfoRow label="Availability" value="Open to junior design roles" />
             </Reveal>
@@ -491,7 +491,7 @@ function Index() {
           </Reveal>
           <Reveal delay={160}>
             <ul className="mt-12 grid gap-4 border-t border-border pt-8 sm:grid-cols-3">
-              <ContactItem icon={<MapPin className="size-4" />} text="Dhule, Maharashtra, India" />
+              <ContactItem icon={<MapPin className="size-4" />} text="Pune, Maharashtra, India" />
               <ContactItem
                 icon={<Phone className="size-4" />}
                 text="+91 70205 21085"
