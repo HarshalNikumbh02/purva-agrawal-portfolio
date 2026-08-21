@@ -62,11 +62,7 @@ const SKILLS = [
   { group: "Tools", items: ["Figma", "FigJam"] },
   {
     group: "Process",
-    items: [
-      "Auto-Layout & Variants",
-      "Design Tokens",
-      "Developer Handoff & Style Guides",
-    ],
+    items: ["Auto-Layout & Variants", "Design Tokens", "Developer Handoff & Style Guides"],
   },
 ];
 
@@ -75,40 +71,40 @@ const CHAPTERS = [
     n: "01",
     name: "Registration",
     does: "Gets a new shopper through sign-up without second-guessing a single field.",
-    laws:
-      "Used Hick's Law, Law of Proximity, Visual Hierarchy, Jakob's Law, and Von Restorff Effect to simplify the form, organize content, and highlight the Submit action.",
+    laws: "Used Hick's Law, Law of Proximity, Visual Hierarchy, Jakob's Law, and Von Restorff Effect to simplify the form, organize content, and highlight the Submit action.",
     impact:
       "Improved clarity, usability, and focus, making registration faster and easier to complete.",
-    src: screen1.url, file: "screen-1-registration.png",
+    src: screen1.url,
+    file: "screen-1-registration.png",
   },
   {
     n: "02",
     name: "Homepage / Best Sellers",
     does: "Sets up the first impression and makes the hero products easy to compare at a glance.",
-    laws:
-      "Used Hick's Law, Law of Proximity, Visual Hierarchy, Jakob's Law, and Von Restorff Effect to organize product details, improve scanning, and highlight key actions.",
+    laws: "Used Hick's Law, Law of Proximity, Visual Hierarchy, Jakob's Law, and Von Restorff Effect to organize product details, improve scanning, and highlight key actions.",
     impact: "Made product cards clearer, easier to compare, and faster to browse.",
-    src: screen2.url, file: "screen-2-homepage.png",
+    src: screen2.url,
+    file: "screen-2-homepage.png",
   },
   {
     n: "03",
     name: "Search & Discovery",
     does: "Helps shoppers get from a vague intent to the right product in a couple of taps.",
-    laws:
-      "Used Fitts's Law, Hick's Law, Law of Proximity, Jakob's Law, and Von Restorff Effect to make search easy to access, organize suggestions clearly, and highlight popular searches.",
+    laws: "Used Fitts's Law, Hick's Law, Law of Proximity, Jakob's Law, and Von Restorff Effect to make search easy to access, organize suggestions clearly, and highlight popular searches.",
     impact:
       "Made product discovery faster, search more intuitive, and navigation easier for users.",
-    src: screen3.url, file: "screen-3-search.png",
+    src: screen3.url,
+    file: "screen-3-search.png",
   },
   {
     n: "04",
     name: "Product Detail Page",
     does: "Turns browsing into a decision — price, offers and Add to Cart where the thumb already is.",
-    laws:
-      "Used Fitts's Law, Hick's Law, Law of Proximity, Visual Hierarchy, and Von Restorff Effect to make the Add to Cart button easy to reach, simplify size selection, and group price, offers, and product details logically.",
+    laws: "Used Fitts's Law, Hick's Law, Law of Proximity, Visual Hierarchy, and Von Restorff Effect to make the Add to Cart button easy to reach, simplify size selection, and group price, offers, and product details logically.",
     impact:
       "Made the buying decision faster, product information easier to scan, and the key action impossible to miss.",
-    src: screen4.url, file: "screen-4-pdp.png",
+    src: screen4.url,
+    file: "screen-4-pdp.png",
   },
 ];
 
@@ -134,8 +130,6 @@ const EDUCATION = [
     note: "CGPA 8.01 / 10",
   },
 ];
-
-
 
 function useActiveChapter() {
   const [active, setActive] = useState(0);
@@ -171,10 +165,10 @@ function Index() {
     setStatusText("Sending...");
 
     try {
-      const res = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message })
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, message }),
       });
       const data = await res.json();
       setStatusText(data.message);
@@ -190,11 +184,11 @@ function Index() {
     }
   };
   const { data: stats, isLoading } = useQuery({
-    queryKey: ['stats-data'],
+    queryKey: ["stats-data"],
     queryFn: async () => {
-      const response = await fetch('/api/stats');
+      const response = await fetch("/api/stats");
       return response.json();
-    }
+    },
   });
   return (
     <div className="min-h-screen bg-background">
@@ -253,8 +247,8 @@ function Index() {
           </Reveal>
           <Reveal delay={160}>
             <p className="mt-7 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              I'm Purva — a UI/UX designer crafting high-fidelity, research-backed
-              interfaces in Figma, from first wireframe to production-ready handoff.
+              I'm Purva — a UI/UX designer crafting high-fidelity, research-backed interfaces in
+              Figma, from first wireframe to production-ready handoff.
             </p>
           </Reveal>
           <Reveal delay={220}>
@@ -266,12 +260,12 @@ function Index() {
                 View My Work
                 <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
               </a>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary"
+              <button
+                onClick={() => window.open("http://127.0.0.1:3000/api/resume", "_blank")}
+                className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary cursor-pointer"
               >
                 Download Resume
-              </a>
+              </button>
             </div>
           </Reveal>
 
@@ -282,7 +276,7 @@ function Index() {
                   Loading stats...
                 </div>
               ) : (
-                stats?.map((s: { label: string, value: string }) => (
+                stats?.map((s: { label: string; value: string }) => (
                   <div key={s.label} className="bg-card p-6">
                     <dt className="font-display text-3xl font-bold sm:text-4xl">{s.value}</dt>
                     <dd className="mt-2 text-sm text-muted-foreground">{s.label}</dd>
@@ -298,15 +292,15 @@ function Index() {
           <div className="grid gap-10 md:grid-cols-[1.4fr_1fr]">
             <Reveal className="space-y-5 text-lg leading-relaxed text-foreground">
               <p>
-                I'm a junior UI/UX designer with a soft spot for typography, visual
-                hierarchy and component-based design systems — the unglamorous parts that
-                quietly make a product feel right.
+                I'm a junior UI/UX designer with a soft spot for typography, visual hierarchy and
+                component-based design systems — the unglamorous parts that quietly make a product
+                feel right.
               </p>
               <p className="text-muted-foreground">
-                My day-to-day is high-fidelity mockups, responsive layouts and
-                production-ready assets in Figma. I care about interfaces that look good
-                and still pass an accessibility check — brand aesthetics and usability
-                aren't a trade-off if you plan for both early.
+                My day-to-day is high-fidelity mockups, responsive layouts and production-ready
+                assets in Figma. I care about interfaces that look good and still pass an
+                accessibility check — brand aesthetics and usability aren't a trade-off if you plan
+                for both early.
               </p>
             </Reveal>
             <Reveal delay={120} className="space-y-4">
@@ -330,10 +324,7 @@ function Index() {
                 <ul className="mt-4 space-y-2.5">
                   {s.items.map((it) => (
                     <li key={it} className="flex gap-2.5 text-sm text-muted-foreground">
-                      <span
-                        aria-hidden
-                        className="mt-2 size-1.5 shrink-0 rounded-full bg-accent"
-                      />
+                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
                       {it}
                     </li>
                   ))}
@@ -357,7 +348,10 @@ function Index() {
             </div>
             <ul className="mt-7 space-y-4">
               {EXPERIENCE.map((e) => (
-                <li key={e} className="flex gap-3 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+                <li
+                  key={e}
+                  className="flex gap-3 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground sm:text-base"
+                >
                   <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
                   {e}
                 </li>
@@ -367,16 +361,11 @@ function Index() {
         </Section>
 
         {/* Case study */}
-        <Section
-          id="work"
-          index="04"
-          title="Aqualogica × KwikPass"
-          subtitle="Featured case study"
-        >
+        <Section id="work" index="04" title="Aqualogica × KwikPass" subtitle="Featured case study">
           <Reveal className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            A UX audit and redesign of Aqualogica's (a Honasa Consumer brand) registration
-            flow and e-commerce shopping experience — applying core UX laws to simplify
-            decisions and sharpen visual hierarchy.
+            A UX audit and redesign of Aqualogica's (a Honasa Consumer brand) registration flow and
+            e-commerce shopping experience — applying core UX laws to simplify decisions and sharpen
+            visual hierarchy.
           </Reveal>
 
           <div className="mt-14 grid gap-10 lg:grid-cols-[180px_minmax(0,1fr)]">
@@ -435,9 +424,7 @@ function Index() {
                         <dt className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">
                           Impact
                         </dt>
-                        <dd className="mt-2 text-sm leading-relaxed sm:text-base">
-                          {c.impact}
-                        </dd>
+                        <dd className="mt-2 text-sm leading-relaxed sm:text-base">{c.impact}</dd>
                       </div>
                     </dl>
                   </div>
@@ -527,48 +514,65 @@ function Index() {
           <div className="relative w-full max-w-md rounded-3xl border border-border bg-card p-6 sm:p-8 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-xl font-bold">Let's Talk</h3>
-              <button 
+              <button
                 onClick={() => setIsModalOpen(false)}
                 className="rounded-full p-2 text-muted-foreground hover:bg-secondary"
               >
                 ✕
               </button>
             </div>
-            
+
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">
               <div>
-                <label className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase mb-1">Your Name</label>
-                <input 
-                  type="text" required value={name} onChange={(e) => setName(e.target.value)}
+                <label className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase mb-1">
+                  Your Name
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
                   className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
                   placeholder="Purva Agrawal"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase mb-1">Email Address</label>
-                <input 
-                  type="email" required value={email} onChange={(e) => setEmail(e.target.value)}
+                <label className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase mb-1">
+                  Email Address
+                </label>
+                <input
+                  type="email"
+                  required
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
                   className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
                   placeholder="you@example.com"
                 />
               </div>
               <div>
-                <label className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase mb-1">Message</label>
-                <textarea 
-                  required rows={4} value={message} onChange={(e) => setMessage(e.target.value)}
+                <label className="block text-xs font-semibold tracking-wider text-muted-foreground uppercase mb-1">
+                  Message
+                </label>
+                <textarea
+                  required
+                  rows={4}
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
                   className="w-full rounded-xl border border-border bg-background px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-accent"
                   placeholder="Tell me about your project..."
                 />
               </div>
-              
-              <button 
+
+              <button
                 type="submit"
                 className="w-full rounded-full bg-accent py-3 text-sm font-medium text-accent-foreground transition-transform hover:-translate-y-0.5"
               >
                 Send Message
               </button>
-              
-              {statusText && <p className="text-center text-sm font-medium text-accent mt-2">{statusText}</p>}
+
+              {statusText && (
+                <p className="text-center text-sm font-medium text-accent mt-2">{statusText}</p>
+              )}
             </form>
           </div>
         </div>
@@ -614,15 +618,7 @@ function InfoRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-function ContactItem({
-  icon,
-  text,
-  href,
-}: {
-  icon: React.ReactNode;
-  text: string;
-  href?: string;
-}) {
+function ContactItem({ icon, text, href }: { icon: React.ReactNode; text: string; href?: string }) {
   const inner = (
     <span className="flex min-w-0 items-center gap-3">
       <span className="shrink-0 text-accent">{icon}</span>
