@@ -148,7 +148,7 @@ const CHAPTERS = [
 const EXPERIENCE = [
   "Designed responsive web and mobile interfaces for educational portals and internal tools, translating requirements into low-to-high fidelity wireframes and interactive Figma prototypes.",
   "Built and maintained a reusable Figma component library using Auto-Layout, Variants and Design Tokens, cutting screen design turnaround time by 20–30%.",
-  "Ran 8–10 user interviews and usability testing sessions with students and faculty, then restructured user flows to improve task completion.",
+  "Ran 5–10 user interviews and usability testing sessions with students and faculty, then restructured user flows to improve task completion.",
   "Created site maps, personas and journey maps to streamline navigation and onboarding.",
   "Prepared design specs, asset exports and style guides for engineering handoff, keeping 100% design fidelity.",
 ];
@@ -236,9 +236,9 @@ function Index() {
   };
   // Instantly loaded stats (No backend needed!)
   const stats = [
-    { label: "Projects Completed", value: "12+" },
-    { label: "Happy Clients", value: "8+" },
-    { label: "Cups of Coffee", value: "300+" },
+    { label: "Case Studies", value: "1" },
+    { label: "User Interviews", value: "5+" },
+    { label: "Design Tools", value: "Figma" },
   ];
   const isLoading = false;
   return (
