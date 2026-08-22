@@ -234,13 +234,13 @@ function Index() {
       setStatusText("Failed to send. Try again.");
     }
   };
-  const { data: stats, isLoading } = useQuery({
-    queryKey: ["stats-data"],
-    queryFn: async () => {
-      const response = await fetch("https://purva-agrawal-portfolio.onrender.com/api/stats");
-      return response.json();
-    },
-  });
+  // Instantly loaded stats (No backend needed!)
+  const stats = [
+    { label: "Projects Completed", value: "12+" },
+    { label: "Happy Clients", value: "8+" },
+    { label: "Cups of Coffee", value: "300+" },
+  ];
+  const isLoading = false;
   return (
     <div className="min-h-screen bg-background">
       <a
