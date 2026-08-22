@@ -312,7 +312,7 @@ function Index() {
                 <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
               </a>
               <a
-                href="/resume.pdf"
+                href="/Purva_Agrawal.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary cursor-pointer"
