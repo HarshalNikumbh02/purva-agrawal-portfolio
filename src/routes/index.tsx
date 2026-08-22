@@ -481,11 +481,11 @@ function Index() {
                     </div>
                   </div>
 
-                  <div className="overflow-hidden rounded-2xl border border-border bg-background flex items-center justify-center p-2">
+                  <div className="overflow-hidden rounded-2xl border border-border bg-background p-2 h-fit self-center">
                     <img
                       src={c.src}
                       alt={c.name}
-                      className="w-full h-auto max-h-[460px] object-contain rounded-xl"
+                      className="w-full h-auto object-contain rounded-xl"
                     />
                   </div>
                 </Reveal>
