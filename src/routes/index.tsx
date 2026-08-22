@@ -313,6 +313,7 @@ function Index() {
               </a>
               <a
                 href="/Purva_Agrawal.pdf"
+                download="Purva_Agrawal_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary cursor-pointer"
