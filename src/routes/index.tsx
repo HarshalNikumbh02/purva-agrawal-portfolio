@@ -554,13 +554,18 @@ function Index() {
               © {new Date().getFullYear()} Purva Agrawal
             </p>
             <div className="flex shrink-0 gap-2">
-              {["LinkedIn", "Behance"].map((s) => (
+              {[
+                { name: "LinkedIn", url: "https://www.linkedin.com/in/purva-agrawalll/" },
+                { name: "Behance", url: "https://www.behance.net/purvaagrawal3" }
+              ].map((s) => (
                 <a
-                  key={s}
-                  href="#"
-                  className="rounded-full border border-border px-4 py-2 text-sm transition-colors hover:bg-card"
+                  key={s.name}
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="rounded-full border border-border px-4 py-2 text-sm transition-colors hover:bg-card hover:text-accent"
                 >
-                  {s}
+                  {s.name}
                 </a>
               ))}
             </div>
