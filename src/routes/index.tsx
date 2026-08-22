@@ -215,9 +215,9 @@ function Index() {
           message: message,
         }),
       });
-      
+
       const data = await res.json();
-      
+
       if (data.success) {
         setStatusText("Thank you! Your message has been emailed to Purva.");
         setTimeout(() => {
@@ -237,7 +237,7 @@ function Index() {
   const { data: stats, isLoading } = useQuery({
     queryKey: ["stats-data"],
     queryFn: async () => {
-      const response = await fetch('https://purva-agrawal-portfolio.onrender.com/api/stats');
+      const response = await fetch("https://purva-agrawal-portfolio.onrender.com/api/stats");
       return response.json();
     },
   });
@@ -311,12 +311,14 @@ function Index() {
                 View My Work
                 <ArrowDown className="size-4 transition-transform group-hover:translate-y-0.5" />
               </a>
-              <button
-                onClick={() => window.open("https://purva-agrawal-portfolio.onrender.com/api/resume", "_blank")}
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-ink px-6 py-3 text-sm font-medium text-foreground transition-colors hover:bg-secondary cursor-pointer"
               >
                 Download Resume
-              </button>
+              </a>
             </div>
           </Reveal>
 
@@ -463,9 +465,9 @@ function Index() {
                         </span>
                         <span aria-hidden className="h-px flex-1 bg-border" />
                       </div>
-                      
+
                       <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{c.name}</h3>
-                      
+
                       <div className="mt-4 inline-flex items-center rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold tracking-wide text-accent uppercase">
                         {c.law}
                       </div>
@@ -556,7 +558,7 @@ function Index() {
             <div className="flex shrink-0 gap-2">
               {[
                 { name: "LinkedIn", url: "https://www.linkedin.com/in/purva-agrawalll/" },
-                { name: "Behance", url: "https://www.behance.net/purvaagrawal3" }
+                { name: "Behance", url: "https://www.behance.net/purvaagrawal3" },
               ].map((s) => (
                 <a
                   key={s.name}
