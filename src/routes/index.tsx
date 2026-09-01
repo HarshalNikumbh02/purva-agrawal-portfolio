@@ -321,9 +321,10 @@ function Index() {
           <div className="mt-14">
             <Reveal>
               {/* The Blue Project Card */}
-              <div className="group relative flex flex-col items-center justify-between overflow-hidden rounded-[2.5rem] bg-[#0b3c7c] p-6 sm:p-10 md:p-14 shadow-2xl transition-transform hover:-translate-y-2">
+              <div className="group relative flex flex-col items-center justify-between overflow-hidden rounded-[2.5rem] bg-[#0b3c7c] p-5 sm:p-8 md:p-10 shadow-2xl transition-transform hover:-translate-y-2">
+                
                 {/* The Graphic */}
-                <div className="w-full max-w-4xl overflow-hidden rounded-2xl shadow-xl">
+                <div className="w-full overflow-hidden rounded-2xl shadow-xl">
                   <img
                     src={cs1}
                     alt="Aqualogica Case Study"
