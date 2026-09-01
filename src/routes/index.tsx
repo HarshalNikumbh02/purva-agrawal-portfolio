@@ -1,17 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail, MapPin, Phone, ArrowRight } from "lucide-react";
+import cs1 from "@/assets/cs1.jpg";
 import { Reveal } from "@/components/Reveal";
 import { ScreenPlaceholder } from "@/components/portfolio/ScreenPlaceholder";
-import screen1 from "@/assets/Registration.png";
-import screen2 from "@/assets/Best Seller.png";
-import screen3 from "@/assets/Search Bar.png";
-import screen4 from "@/assets/Product Details.png";
-import screen5 from "@/assets/Additional Info.png";
-import screen6 from "@/assets/Reasons to Love.png";
-import screen7 from "@/assets/Cart Drawer.png";
-import screen8 from "@/assets/Checkout.png";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -70,81 +63,6 @@ const SKILLS = [
   },
 ];
 
-const CHAPTERS = [
-  {
-    n: "01",
-    name: "Registration Screen",
-    shortName: "Registration",
-    law: "Hick's Law",
-    description:
-      "A simplified single-input sign-up paired with clear, upfront value propositions minimizes decision time and reduces cognitive load during onboarding.",
-    src: screen1,
-  },
-  {
-    n: "02",
-    name: "Best Sellers Section",
-    shortName: "Best Sellers",
-    law: "Hick's Law",
-    description:
-      "Replacing cluttered, multi-tier product grids with a clean horizontal filter bar and high-contrast cards speeds up browsing and reduces decision fatigue for shoppers.",
-    src: screen2,
-  },
-  {
-    n: "03",
-    name: "Search & Discovery Overlay",
-    shortName: "Search Bar",
-    law: "Recognition Rather Than Recall",
-    description:
-      "Replacing an intrusive, cluttered dropdown overlay with an integrated full-width search experience and visual category shortcuts enables faster recognition over recall, improving product discoverability.",
-    src: screen3,
-  },
-  {
-    n: "04",
-    name: "Product Details Page (PDP)",
-    shortName: "Product Detail",
-    law: "Law of Proximity",
-    description:
-      "Structuring key product USPs into visual metric badges and creating clear spatial grouping between pricing, variants, and CTAs reduces visual friction and accelerates purchasing intent.",
-    src: screen4,
-  },
-  {
-    n: "05",
-    name: "Product Information Architecture",
-    shortName: "Additional Info",
-    law: "Progressive Disclosure",
-    description:
-      "Organizing extensive product details into structured, progressive accordions alongside a sticky action bar allows users to access critical information on demand without overwhelming the page hierarchy.",
-    src: screen5,
-  },
-  {
-    n: "06",
-    name: "Reasons to Love Section",
-    shortName: "Reasons to Love",
-    law: "Occam's Razor",
-    description:
-      "Consolidating repetitive, vertically stacked promotional banners into a unified, high-impact horizontal section removes visual redundancy, prevents scroll fatigue, and highlights key trust badges efficiently.",
-    src: screen6,
-  },
-  {
-    n: "07",
-    name: "Cart Drawer",
-    shortName: "Cart",
-    law: "Jakob's Law",
-    description:
-      "Prioritizing added items above promotional coupon cards aligns with standard e-commerce mental models, ensuring users instantly verify their order before progressing toward checkout.",
-    src: screen7,
-  },
-  {
-    n: "08",
-    name: "Checkout & Payment Flow",
-    shortName: "Checkout",
-    law: "Von Restorff Effect",
-    description:
-      "Highlighting a recommended payment method with visual contrast and an instant discount incentive guides attention to the fastest checkout path, reducing final transaction drop-off.",
-    src: screen8,
-  },
-];
-
 const EXPERIENCE = [
   "Designed responsive web and mobile interfaces for educational portals and internal tools, translating requirements into low-to-high fidelity wireframes and interactive Figma prototypes.",
   "Built and maintained a reusable Figma component library using Auto-Layout, Variants and Design Tokens, cutting screen design turnaround time by 20–30%.",
@@ -168,29 +86,9 @@ const EDUCATION = [
   },
 ];
 
-function useActiveChapter() {
-  const [active, setActive] = useState(0);
-  useEffect(() => {
-    const nodes = CHAPTERS.map((_, i) => document.getElementById(`chapter-${i + 1}`));
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            const idx = nodes.findIndex((n) => n === e.target);
-            if (idx >= 0) setActive(idx);
-          }
-        });
-      },
-      { rootMargin: "-45% 0px -45% 0px" },
-    );
-    nodes.forEach((n) => n && io.observe(n));
-    return () => io.disconnect();
-  }, []);
-  return active;
-}
+
 
 function Index() {
-  const active = useActiveChapter();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -414,86 +312,36 @@ function Index() {
           </Reveal>
         </Section>
 
-        {/* Case study */}
-        <Section id="work" index="04" title="Aqualogica × KwikPass" subtitle="Featured case study">
+        {/* Work / Featured Case Studies */}
+        <Section id="work" index="04" title="Work" subtitle="Featured case study">
           <Reveal className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            A UX audit and redesign of Aqualogica's (a Honasa Consumer brand) registration flow and
-            e-commerce shopping experience — applying core UX laws to simplify decisions and sharpen
-            visual hierarchy.
+            A selection of my recent UI/UX design projects, focusing on research-backed interfaces
+            and complete e-commerce design systems.
           </Reveal>
 
-          <div className="mt-14 grid gap-10 lg:grid-cols-[200px_minmax(0,1fr)]">
-            {/* Sticky chapter progress */}
-            <aside className="hidden lg:block">
-              <ol className="sticky top-32 space-y-3" aria-label="Case study chapters">
-                {CHAPTERS.map((c, i) => (
-                  <li key={c.n}>
-                    <a
-                      href={`#chapter-${i + 1}`}
-                      aria-current={active === i ? "true" : undefined}
-                      className={`flex items-center gap-3 rounded-lg py-1.5 text-sm transition-colors ${
-                        active === i
-                          ? "font-medium text-foreground"
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      <span
-                        aria-hidden
-                        className={`h-px transition-all ${
-                          active === i ? "w-8 bg-accent" : "w-4 bg-border"
-                        }`}
-                      />
-                      {c.n} {c.shortName}
-                    </a>
-                  </li>
-                ))}
-              </ol>
-            </aside>
+          <div className="mt-14">
+            <Reveal>
+              {/* The Blue Project Card */}
+              <div className="group relative flex flex-col items-center justify-between overflow-hidden rounded-[2.5rem] bg-[#0b3c7c] p-6 sm:p-10 md:p-14 shadow-2xl transition-transform hover:-translate-y-2">
+                {/* The Graphic */}
+                <div className="w-full max-w-4xl overflow-hidden rounded-2xl shadow-xl">
+                  <img
+                    src={cs1}
+                    alt="Aqualogica Case Study"
+                    className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                  />
+                </div>
 
-            <div className="space-y-14">
-              {CHAPTERS.map((c, i) => (
-                <Reveal
-                  key={c.n}
-                  as="article"
-                  id={`chapter-${i + 1}`}
-                  className="shadow-card grid scroll-mt-32 gap-8 rounded-3xl border border-border bg-card p-6 sm:p-9 md:grid-cols-[minmax(0,1fr)_340px]"
+                {/* The Button */}
+                <Link
+                  to="/aqualogica"
+                  className="mt-10 inline-flex items-center gap-3 rounded-xl bg-[#E3E1DB] px-8 py-4 text-sm font-bold tracking-wide text-black transition-colors hover:bg-white"
                 >
-                  <div className="flex flex-col justify-between">
-                    <div>
-                      <div className="flex items-baseline gap-3">
-                        <span className="font-display text-sm font-bold text-accent">
-                          Chapter {c.n}
-                        </span>
-                        <span aria-hidden className="h-px flex-1 bg-border" />
-                      </div>
-
-                      <h3 className="mt-3 text-2xl font-bold sm:text-3xl">{c.name}</h3>
-
-                      <div className="mt-4 inline-flex items-center rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold tracking-wide text-accent uppercase">
-                        {c.law}
-                      </div>
-
-                      <div className="mt-6">
-                        <dt className="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                          Annotation & Design Rationale
-                        </dt>
-                        <dd className="mt-2 text-base leading-relaxed text-foreground">
-                          "{c.description}"
-                        </dd>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="overflow-hidden rounded-2xl border border-border bg-background p-2 h-fit self-center">
-                    <img
-                      src={c.src}
-                      alt={c.name}
-                      className="w-full h-auto object-contain rounded-xl"
-                    />
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+                  VIEW CASE STUDY
+                  <ArrowRight className="size-5" />
+                </Link>
+              </div>
+            </Reveal>
           </div>
         </Section>
 
