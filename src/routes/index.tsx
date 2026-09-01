@@ -2,9 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDown, ArrowUpRight, Mail, MapPin, Phone, ArrowRight } from "lucide-react";
-import cs1 from "@/assets/cs1.jpg";
+import cs1 from "@/assets/cs1.png";
 import { Reveal } from "@/components/Reveal";
-import { ScreenPlaceholder } from "@/components/portfolio/ScreenPlaceholder";
 
 export const Route = createFileRoute("/")({
   head: () => ({
