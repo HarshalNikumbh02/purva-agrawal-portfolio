@@ -321,25 +321,36 @@ function Index() {
           <div className="mt-14">
             <Reveal>
               {/* The Blue Project Card */}
-              <div className="group relative flex flex-col items-center justify-between overflow-hidden rounded-[2.5rem] bg-[#0b3c7c] p-5 sm:p-8 md:p-10 shadow-2xl transition-transform hover:-translate-y-2">
-                
-                {/* The Graphic */}
-                <div className="w-full overflow-hidden rounded-2xl shadow-xl">
-                  <img
-                    src={cs1}
-                    alt="Aqualogica Case Study"
-                    className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                  />
-                </div>
+              <div className="mx-auto max-w-5xl">
+                {/* Main Layout: Side-by-side on desktop, stacked on mobile, vertically centered */}
+                <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
+                  
+                  {/* Left Side: The Blue Project Card (Holds only the image) */}
+                  <Link
+                    to="/aqualogica"
+                    className="group w-full md:flex-1 block overflow-hidden rounded-[2.5rem] bg-[#0b3c7c] p-5 sm:p-8 md:p-10 shadow-2xl transition-transform hover:-translate-y-1"
+                  >
+                    <div className="w-full overflow-hidden rounded-2xl shadow-xl">
+                      <img
+                        src={cs1}
+                        alt="Aqualogica Case Study"
+                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  </Link>
 
-                {/* The Button */}
-                <Link
-                  to="/aqualogica"
-                  className="mt-10 inline-flex items-center gap-3 rounded-xl bg-[#E3E1DB] px-8 py-4 text-sm font-bold tracking-wide text-black transition-colors hover:bg-white"
-                >
-                  VIEW CASE STUDY
-                  <ArrowRight className="size-5" />
-                </Link>
+                  {/* Right Side: The Button (Outside the blue card, vertically centered) */}
+                  <div className="shrink-0">
+                    <Link
+                      to="/aqualogica"
+                      className="group/btn inline-flex items-center gap-3 rounded-xl bg-ink px-8 py-4 text-sm font-bold tracking-wide text-background transition-transform hover:-translate-y-1 hover:shadow-lg"
+                    >
+                      VIEW CASE STUDY
+                      <ArrowRight className="size-5 transition-transform group-hover/btn:translate-x-1" />
+                    </Link>
+                  </div>
+                  
+                </div>
               </div>
             </Reveal>
           </div>
