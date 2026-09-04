@@ -85,6 +85,18 @@ const EDUCATION = [
   },
 ];
 
+const PROJECTS = [
+  {
+    id: "aqualogica",
+    title: "Aqualogica Redesign",
+    category: "E-commerce UI/UX",
+    description: "A focused redesign of the shopping experience, aimed at improving clarity, discoverability, and checkout flow.",
+    image: cs1, // Uses your imported cs1 image
+    link: "/aqualogica",
+  },
+  // To add a new case study later, just copy and paste the block above!
+];
+
 
 
 function Index() {
@@ -312,47 +324,64 @@ function Index() {
         </Section>
 
         {/* Work / Featured Case Studies */}
-        <Section id="work" index="04" title="Work" subtitle="Featured case study">
+        {/* Portfolio / Work Grid */}
+        <Section id="work" index="04" title="Portfolio" subtitle="Recent Case Studies">
           <Reveal className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
-            A selection of my recent UI/UX design projects, focusing on research-backed interfaces
-            and complete e-commerce design systems.
+            A selection of my recent UI/UX design projects. Click on any card to view the full detailed case study.
           </Reveal>
 
-          <div className="mt-14">
-            <Reveal>
-              {/* The Blue Project Card */}
-              <div className="mx-auto max-w-5xl">
-                {/* Main Layout: Side-by-side on desktop, stacked on mobile, vertically centered */}
-                <div className="flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12">
-                  
-                  {/* Left Side: The Blue Project Card (Holds only the image) */}
-                  <Link
-                    to="/aqualogica"
-                    className="group w-full md:flex-1 block overflow-hidden rounded-[2.5rem] bg-[#0b3c7c] p-5 sm:p-8 md:p-10 shadow-2xl transition-transform hover:-translate-y-1"
-                  >
-                    <div className="w-full overflow-hidden rounded-2xl shadow-xl">
-                      <img
-                        src={cs1}
-                        alt="Aqualogica Case Study"
-                        className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-[1.02]"
-                      />
-                    </div>
-                  </Link>
-
-                  {/* Right Side: The Button (Outside the blue card, vertically centered) */}
-                  <div className="shrink-0">
-                    <Link
-                      to="/aqualogica"
-                      className="group/btn inline-flex items-center gap-3 rounded-xl bg-ink px-8 py-4 text-sm font-bold tracking-wide text-background transition-transform hover:-translate-y-1 hover:shadow-lg"
-                    >
-                      VIEW CASE STUDY
-                      <ArrowRight className="size-5 transition-transform group-hover/btn:translate-x-1" />
-                    </Link>
+          {/* 3-Column Grid Layout (Scales automatically) */}
+          <div className="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            
+            {/* Map through your actual projects */}
+            {PROJECTS.map((project, i) => (
+              <Reveal key={project.id} delay={i * 100}>
+                <Link
+                  to={project.link}
+                  className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-card border border-border transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
+                >
+                  {/* Image Thumbnail */}
+                  <div className="aspect-[4/3] w-full overflow-hidden bg-muted border-b border-border">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
                   </div>
-                  
-                </div>
-              </div>
+
+                  {/* Card Content */}
+                  <div className="flex flex-1 flex-col p-6 sm:p-8">
+                    <span className="mb-3 text-xs font-bold uppercase tracking-wider text-accent">
+                      {project.category}
+                    </span>
+                    <h3 className="mb-3 font-display text-2xl font-bold text-foreground">
+                      {project.title}
+                    </h3>
+                    <p className="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">
+                      {project.description}
+                    </p>
+                    
+                    {/* Read More Link */}
+                    <div className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-foreground transition-colors group-hover:text-accent">
+                      View Case Study
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+
+            {/* Coming Soon Placeholder (Shows how the grid looks while you design the next one!) */}
+            <Reveal delay={200}>
+               <div className="flex h-full min-h-[400px] flex-col items-center justify-center rounded-[1.5rem] border-2 border-dashed border-border bg-card/30 p-8 text-center transition-colors hover:bg-card/50">
+                 <div className="mb-5 flex size-12 items-center justify-center rounded-full bg-secondary">
+                   <ArrowUpRight className="size-5 text-muted-foreground" />
+                 </div>
+                 <h3 className="font-display text-xl font-bold text-foreground">Next Project</h3>
+                 <p className="mt-2 text-sm text-muted-foreground">Currently in the research phase. Case study coming soon.</p>
+               </div>
             </Reveal>
+
           </div>
         </Section>
 
