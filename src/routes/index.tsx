@@ -323,7 +323,7 @@ function Index() {
           </Reveal>
         </Section>
 
-        {/* Work / Featured Case Studies */}
+
         {/* Portfolio / Work Grid */}
         <Section id="work" index="04" title="Portfolio" subtitle="Recent Case Studies">
           <Reveal className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -370,17 +370,6 @@ function Index() {
                 </Link>
               </Reveal>
             ))}
-
-            {/* Coming Soon Placeholder (Shows how the grid looks while you design the next one!) */}
-            <Reveal delay={200}>
-               <div className="flex h-full min-h-[400px] flex-col items-center justify-center rounded-[1.5rem] border-2 border-dashed border-border bg-card/30 p-8 text-center transition-colors hover:bg-card/50">
-                 <div className="mb-5 flex size-12 items-center justify-center rounded-full bg-secondary">
-                   <ArrowUpRight className="size-5 text-muted-foreground" />
-                 </div>
-                 <h3 className="font-display text-xl font-bold text-foreground">Next Project</h3>
-                 <p className="mt-2 text-sm text-muted-foreground">Currently in the research phase. Case study coming soon.</p>
-               </div>
-            </Reveal>
 
           </div>
         </Section>
