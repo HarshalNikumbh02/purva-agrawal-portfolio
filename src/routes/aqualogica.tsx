@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, User, Calendar, PenTool, Target } from "lucide-react";
 import heroDevices from "@/assets/hero-devices.png";
-import cs3 from "@/assets/cs3.jpg";
-import cs4 from "@/assets/cs4.jpg";
-import cs5 from "@/assets/cs5.jpg";
-import cs6 from "@/assets/cs6.jpg";
+import cs3 from "@/assets/cs3.png";
+import cs4 from "@/assets/cs4.png";
+import cs5 from "@/assets/cs5.png";
+import cs6 from "@/assets/cs6.png";
 
 export const Route = createFileRoute("/aqualogica")({
   component: AqualogicaCaseStudy,
