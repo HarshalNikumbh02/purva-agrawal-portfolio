@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowDown, ArrowUpRight, Mail, MapPin, Phone, ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Mail, MapPin, Phone, ArrowRight, ExternalLink } from "lucide-react";
 import cs1 from "@/assets/cs1.png";
 import { Reveal } from "@/components/Reveal";
 
@@ -93,6 +93,7 @@ const PROJECTS = [
     description: "A focused redesign of the shopping experience, aimed at improving clarity, discoverability, and checkout flow.",
     image: cs1, // Uses your imported cs1 image
     link: "/aqualogica",
+    prototype: "https://www.figma.com/proto/okptJeDfBs1RysRHLER8jg/Untitled?node-id=309-14&t=igbHZjSs8QSzuPqC-0&scaling=min-zoom&content-scaling=fixed&page-id=305%3A1477&starting-point-node-id=309%3A14",
   },
   // To add a new case study later, just copy and paste the block above!
 ];
@@ -336,18 +337,16 @@ function Index() {
             {/* Map through your actual projects */}
             {PROJECTS.map((project, i) => (
               <Reveal key={project.id} delay={i * 100}>
-                <Link
-                  to={project.link}
-                  className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-card border border-border transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl"
-                >
-                  {/* Image Thumbnail */}
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-muted border-b border-border">
+                <div className="group flex h-full flex-col overflow-hidden rounded-[1.5rem] bg-card border border-border transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl">
+                  
+                  {/* Image Thumbnail (Clickable) */}
+                  <Link to={project.link} className="aspect-[4/3] w-full overflow-hidden bg-muted border-b border-border block">
                     <img
                       src={project.image}
                       alt={project.title}
                       className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                  </div>
+                  </Link>
 
                   {/* Card Content */}
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
@@ -357,17 +356,38 @@ function Index() {
                     <h3 className="mb-3 font-display text-2xl font-bold text-foreground">
                       {project.title}
                     </h3>
-                    <p className="mb-6 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mb-8 flex-1 text-sm leading-relaxed text-muted-foreground">
                       {project.description}
                     </p>
                     
-                    {/* Read More Link */}
-                    <div className="mt-auto inline-flex items-center gap-2 text-sm font-bold text-foreground transition-colors group-hover:text-accent">
-                      View Case Study
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                    {/* Action Buttons Row */}
+                    <div className="mt-auto flex items-center justify-between gap-4 flex-wrap">
+                      
+                      {/* Read More Link */}
+                      <Link
+                        to={project.link}
+                        className="inline-flex items-center gap-2 text-sm font-bold text-foreground transition-colors hover:text-accent"
+                      >
+                        View Case Study
+                        <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                      </Link>
+
+                      {/* Prototype Button (Opens in new tab) */}
+                      {project.prototype && (
+                        <a 
+                          href={project.prototype}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/30 px-4 py-2 text-xs font-bold tracking-wide text-foreground transition-colors hover:bg-accent hover:text-white hover:border-accent"
+                        >
+                          <ExternalLink className="size-3.5" />
+                          Prototype
+                        </a>
+                      )}
+                      
                     </div>
                   </div>
-                </Link>
+                </div>
               </Reveal>
             ))}
 
