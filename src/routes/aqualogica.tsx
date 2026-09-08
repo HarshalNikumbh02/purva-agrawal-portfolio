@@ -26,12 +26,12 @@ export const Route = createFileRoute("/aqualogica")({
 function AqualogicaCaseStudy() {
   return (
     <div className="min-h-screen bg-background">
-      {/* Navigation */}
-      <nav className="sticky top-0 z-40 border-b border-border bg-background/80 px-5 py-4 backdrop-blur-md">
+  {/* Glassmorphism Navigation (Now Fixed to top) */}
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-background/40 px-5 py-4 backdrop-blur-2xl shadow-sm supports-[backdrop-filter]:bg-background/40">
         <div className="mx-auto max-w-7xl">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground hover:text-accent"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-foreground/80 transition-all hover:text-foreground hover:translate-x-1"
           >
             <ArrowLeft className="size-4" />
             Back to Portfolio
@@ -39,8 +39,8 @@ function AqualogicaCaseStudy() {
         </div>
       </nav>
 
-      {/* Hero Section (01) */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-[#E6F0FF] to-[#F4F8FF] px-5 py-16 sm:px-10 sm:py-24 md:py-32">
+      {/* Hero Section (Added extra pt-28 top padding to account for fixed nav) */}
+      <header className="relative overflow-hidden bg-gradient-to-br from-[#E6F0FF] to-[#F4F8FF] px-5 pt-28 pb-16 sm:px-10 sm:pt-36 md:pt-40 md:pb-32">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-16 lg:flex-row lg:justify-between lg:gap-8">
           <div className="w-full max-w-2xl lg:w-1/2">
             <div className="inline-flex items-center gap-3 rounded-full bg-white/60 py-2 pl-2 pr-5 shadow-sm backdrop-blur-sm">
