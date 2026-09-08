@@ -435,43 +435,64 @@ function Index() {
             </button>
           </Reveal>
           <Reveal delay={160}>
-            <ul className="mt-12 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:flex-wrap sm:gap-10">
-              <ContactItem icon={<MapPin className="size-4" />} text="Pune, Maharashtra, India" />
-              <ContactItem
-                icon={<Phone className="size-4" />}
-                text="+91 70205 21085"
-                href="tel:+917020521085"
-              />
-              <ContactItem
-                icon={<Mail className="size-4" />}
-                text="purvaagrawal48@gmail.com"
-                href="mailto:purvaagrawal48@gmail.com"
-              />
-            </ul>
-          </Reveal>
-          
-          {/* Copyright & Socials (Now Left-Aligned) */}
-          <div className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
-            <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Purva Agrawal
-            </p>
-            <div className="flex shrink-0 gap-3">
-              {[
-                { name: "LinkedIn", url: "https://www.linkedin.com/in/purva-agrawalll/" },
-                { name: "Behance", url: "https://www.behance.net/purvaagrawal3" },
-              ].map((s) => (
-                <a
-                  key={s.name}
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="rounded-full border border-border px-4 py-2 text-sm transition-colors hover:bg-card hover:text-accent"
-                >
-                  {s.name}
-                </a>
-              ))}
+            {/* Split Footer Layout */}
+            <div className="mt-16 flex flex-col justify-between gap-10 border-t border-border pt-10 sm:flex-row sm:items-end">
+              
+              {/* LEFT SIDE: Location & Copyright */}
+              <div className="flex flex-col gap-6">
+                <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                  <MapPin className="size-4 text-accent" />
+                  Pune, Maharashtra, India
+                </div>
+                <p className="text-sm text-muted-foreground">
+                  © {new Date().getFullYear()} Purva Agrawal
+                </p>
+              </div>
+
+              {/* RIGHT SIDE: Contact & Socials */}
+              <div className="flex flex-col gap-8 sm:items-end">
+                
+                {/* Phone & Email */}
+                <div className="flex flex-wrap items-center gap-6 text-sm">
+                  <a
+                    href="tel:+917020521085"
+                    className="flex items-center gap-2 transition-colors hover:text-accent"
+                  >
+                    <Phone className="size-4 text-accent" />
+                    +91 70205 21085
+                  </a>
+                  <a
+                    href="mailto:purvaagrawal48@gmail.com"
+                    className="flex items-center gap-2 transition-colors hover:text-accent"
+                  >
+                    <Mail className="size-4 text-accent" />
+                    purvaagrawal48@gmail.com
+                  </a>
+                </div>
+
+                {/* Social Buttons */}
+                <div className="flex shrink-0 gap-3">
+                  <a
+                    href="https://www.linkedin.com/in/purva-agrawalll/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-border bg-card px-5 py-2 text-sm transition-colors hover:bg-secondary hover:text-accent"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href="https://www.behance.net/purvaagrawal3"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="rounded-full border border-border bg-card px-5 py-2 text-sm transition-colors hover:bg-secondary hover:text-accent"
+                  >
+                    Behance
+                  </a>
+                </div>
+
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </footer>
       {/* LET'S TALK MODAL POPUP */}
