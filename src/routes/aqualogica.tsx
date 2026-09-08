@@ -1,10 +1,23 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, User, Calendar, PenTool, Target } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import heroDevices from "@/assets/hero-devices.png";
+
+// Case Study Slices
+import cs2 from "@/assets/cs2.png";
 import cs3 from "@/assets/cs3.png";
 import cs4 from "@/assets/cs4.png";
 import cs5 from "@/assets/cs5.png";
 import cs6 from "@/assets/cs6.png";
+import cs7 from "@/assets/cs7.png";
+import cs8 from "@/assets/cs8.png";
+import cs9 from "@/assets/cs9.png";
+import cs10 from "@/assets/cs10.png";
+import cs11 from "@/assets/cs11.png";
+import cs12 from "@/assets/cs12.png";
+import cs13 from "@/assets/cs13.png";
+import cs14 from "@/assets/cs14.png";
+import cs15 from "@/assets/cs15.png";
+import cs16 from "@/assets/cs16.png";
 
 export const Route = createFileRoute("/aqualogica")({
   component: AqualogicaCaseStudy,
@@ -68,7 +81,26 @@ function AqualogicaCaseStudy() {
         </div>
       </header>
 
-      
+      {/* Case Study Images */}
+      <main className="flex flex-col items-center bg-[#F4F7F9] px-5 py-16 sm:px-10">
+        <div className="w-full max-w-6xl space-y-12 sm:space-y-16">
+          <img src={cs2} alt="Project Overview" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs3} alt="The Challenge 1" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs4} alt="The Challenge 2" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs5} alt="The Challenge 3" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs6} alt="Design System 1" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs7} alt="Design System 2" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs8} alt="Design System 3" className="w-full h-auto rounded-[2rem] shadow-sm border border-slate-200" />
+          <img src={cs9} alt="The Redesign 1" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs10} alt="The Redesign 2" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs11} alt="The Redesign 3" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs12} alt="The Redesign 4" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs13} alt="The Redesign 5" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs14} alt="The Redesign 6" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs15} alt="The Redesign 7" className="w-full h-auto rounded-[2rem] shadow-sm" />
+          <img src={cs16} alt="The Comparison" className="w-full h-auto rounded-[2rem] shadow-sm" />
+        </div>
+      </main>
     </div>
   );
 }
