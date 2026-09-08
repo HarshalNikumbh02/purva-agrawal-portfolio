@@ -25,7 +25,7 @@ export const Route = createFileRoute("/aqualogica")({
 
 function AqualogicaCaseStudy() {
   return (
-    <div className="min-h-screen bg-background pb-32">
+    <div className="min-h-screen bg-background">
       {/* Navigation */}
       <nav className="sticky top-0 z-40 border-b border-border bg-background/80 px-5 py-4 backdrop-blur-md">
         <div className="mx-auto max-w-7xl">
@@ -81,25 +81,23 @@ function AqualogicaCaseStudy() {
         </div>
       </header>
 
-      {/* Case Study Images */}
-      <main className="flex flex-col items-center bg-[#F4F7F9] px-5 py-16 sm:px-10">
-        <div className="w-full max-w-6xl space-y-12 sm:space-y-16">
-          <img src={cs2} alt="Project Overview" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs3} alt="The Challenge 1" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs4} alt="The Challenge 2" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs5} alt="The Challenge 3" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs6} alt="Design System 1" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs7} alt="Design System 2" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs8} alt="Design System 3" className="w-full h-auto rounded-[2rem] shadow-sm border border-slate-200" />
-          <img src={cs9} alt="The Redesign 1" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs10} alt="The Redesign 2" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs11} alt="The Redesign 3" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs12} alt="The Redesign 4" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs13} alt="The Redesign 5" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs14} alt="The Redesign 6" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs15} alt="The Redesign 7" className="w-full h-auto rounded-[2rem] shadow-sm" />
-          <img src={cs16} alt="The Comparison" className="w-full h-auto rounded-[2rem] shadow-sm" />
-        </div>
+      {/* Case Study Images - Seamlessly Stacked */}
+      <main className="mx-auto flex max-w-[1440px] flex-col w-full bg-[#F4F7F9]">
+        <img src={cs2} alt="Project Overview" className="w-full h-auto block" />
+        <img src={cs3} alt="The Challenge 1" className="w-full h-auto block" />
+        <img src={cs4} alt="The Challenge 2" className="w-full h-auto block" />
+        <img src={cs5} alt="The Challenge 3" className="w-full h-auto block" />
+        <img src={cs6} alt="Design System 1" className="w-full h-auto block" />
+        <img src={cs7} alt="Design System 2" className="w-full h-auto block" />
+        <img src={cs8} alt="Design System 3" className="w-full h-auto block" />
+        <img src={cs9} alt="The Redesign 1" className="w-full h-auto block" />
+        <img src={cs10} alt="The Redesign 2" className="w-full h-auto block" />
+        <img src={cs11} alt="The Redesign 3" className="w-full h-auto block" />
+        <img src={cs12} alt="The Redesign 4" className="w-full h-auto block" />
+        <img src={cs13} alt="The Redesign 5" className="w-full h-auto block" />
+        <img src={cs14} alt="The Redesign 6" className="w-full h-auto block" />
+        <img src={cs15} alt="The Redesign 7" className="w-full h-auto block" />
+        <img src={cs16} alt="The Comparison" className="w-full h-auto block" />
       </main>
     </div>
   );
