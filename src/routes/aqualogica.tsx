@@ -18,6 +18,7 @@ import cs13 from "@/assets/cs13.png";
 import cs14 from "@/assets/cs14.png";
 import cs15 from "@/assets/cs15.png";
 import cs16 from "@/assets/cs16.png";
+import Purva from "@/assets/Purva.png";
 
 export const Route = createFileRoute("/aqualogica")({
   component: AqualogicaCaseStudy,
@@ -63,7 +64,7 @@ function AqualogicaCaseStudy() {
             </p>
             <div className="mt-12 flex items-center gap-4">
               <div className="size-14 shrink-0 rounded-full bg-[#0B62C7] flex items-center justify-center text-white font-bold border-2 border-white shadow-sm overflow-hidden">
-                PA
+                <img src={Purva} alt="Project Overview" className="w-full h-auto block" />
               </div>
               <div>
                 <p className="font-display font-bold text-foreground">Purva Agrawal</p>
