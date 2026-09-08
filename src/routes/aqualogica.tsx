@@ -26,7 +26,7 @@ export const Route = createFileRoute("/aqualogica")({
 
 function AqualogicaCaseStudy() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-[#F0F7FF]">
       {/* Glassmorphism Navigation (Now Fixed to top) */}
       <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-[#F0F7FF]/40 px-5 py-4 backdrop-blur-2xl shadow-sm supports-[backdrop-filter]:bg-[#F0F7FF]/40">
         <div className="mx-auto max-w-7xl">
