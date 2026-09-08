@@ -75,7 +75,7 @@ const EDUCATION = [
     degree: "Master of Computer Applications (MCA)",
     school: "SVKM's Institute of Technology, Dhule",
     period: "09/2024 – 07/2026",
-    note: "",
+    note: "CGPA 7.83 / 10",
   },
   {
     degree: "Bachelor of Computer Application (BCA)",
@@ -195,7 +195,7 @@ function Index() {
 
       <main id="main">
         {/* Hero */}
-        <section className="mx-auto max-w-6xl px-5 pt-32 pb-16 sm:px-6 sm:pt-40 md:pb-24">
+        <section className="mx-auto max-w-6xl px-5 pt-24 pb-16 sm:px-6 sm:pt-28 md:pb-24">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-border bg-accent-soft px-3 py-1 text-xs font-medium tracking-[0.14em] text-accent uppercase">
               Junior UI/UX Designer
@@ -418,7 +418,8 @@ function Index() {
 
       {/* Contact */}
       <footer id="contact" className="scroll-mt-24 border-t border-border bg-[#F5F3EE]">
-        <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
+        {/* Reduced py-20 sm:py-28 down to py-16 sm:py-20 */}
+        <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 sm:py-20">
           <Reveal>
             <h2 className="max-w-3xl text-[2.2rem] leading-[1] font-bold sm:text-6xl">
               Let's build something people enjoy using.
@@ -582,12 +583,13 @@ function Section({
 }) {
   return (
     <section id={id} className="scroll-mt-24 border-t border-border">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
-        <Reveal className="mb-12">
+      {/* Reduced py-20 sm:py-28 down to py-12 sm:py-16 */}
+      <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
+        <Reveal className="mb-8">
           <p className="font-display text-sm font-bold text-accent">
             {index} {subtitle ? `— ${subtitle}` : ""}
           </p>
-          <h2 className="mt-3 text-[2.2rem] leading-[1.02] font-bold sm:text-5xl">{title}</h2>
+          <h2 className="mt-2 text-[2.2rem] leading-[1.02] font-bold sm:text-4xl">{title}</h2>
         </Reveal>
         {children}
       </div>
