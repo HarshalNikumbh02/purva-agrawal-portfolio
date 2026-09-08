@@ -18,6 +18,7 @@ import cs13 from "@/assets/cs13.png";
 import cs14 from "@/assets/cs14.png";
 import cs15 from "@/assets/cs15.png";
 import cs16 from "@/assets/cs16.png";
+import cs17 from "@/assets/cs17.png";
 import Purva from "@/assets/Purva.png";
 
 export const Route = createFileRoute("/aqualogica")({
@@ -99,6 +100,7 @@ function AqualogicaCaseStudy() {
         <img src={cs14} alt="The Redesign 6" className="w-full h-auto block" />
         <img src={cs15} alt="The Redesign 7" className="w-full h-auto block" />
         <img src={cs16} alt="The Comparison" className="w-full h-auto block" />
+        <img src={cs17} alt="Thank You" className="w-full h-auto block" />
       </main>
     </div>
   );
