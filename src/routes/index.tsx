@@ -418,7 +418,7 @@ function Index() {
       </main>
 
       {/* Contact */}
-      <footer id="contact" className="scroll-mt-24 border-t border-border bg-secondary">
+      <footer id="contact" className="scroll-mt-24 border-t border-border bg-[#F5F3EE]">
         <div className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-28">
           <Reveal>
             <h2 className="max-w-3xl text-[2.2rem] leading-[1] font-bold sm:text-6xl">
