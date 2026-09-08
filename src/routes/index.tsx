@@ -274,57 +274,7 @@ function Index() {
             </Reveal>
           </div>
         </Section>
-
-        {/* Skills */}
-        <Section id="skills" index="02" title="Skills">
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {SKILLS.map((s, i) => (
-              <Reveal
-                key={s.group}
-                delay={i * 80}
-                className="shadow-card rounded-2xl border border-border bg-card p-6 transition-transform hover:-translate-y-1"
-              >
-                <h3 className="text-lg font-bold">{s.group}</h3>
-                <ul className="mt-4 space-y-2.5">
-                  {s.items.map((it) => (
-                    <li key={it} className="flex gap-2.5 text-sm text-muted-foreground">
-                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
-                      {it}
-                    </li>
-                  ))}
-                </ul>
-              </Reveal>
-            ))}
-          </div>
-        </Section>
-
-        {/* Experience */}
-        <Section id="experience" index="03" title="Experience">
-          <Reveal className="shadow-card rounded-3xl border border-border bg-card p-6 sm:p-9">
-            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:flex sm:items-center sm:justify-between">
-              <div className="min-w-0">
-                <h3 className="text-2xl font-bold sm:text-3xl">UI/UX Design Intern</h3>
-                <p className="mt-1 text-muted-foreground">Engineer Sahab Education</p>
-              </div>
-              <span className="shrink-0 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
-                6 Months
-              </span>
-            </div>
-            <ul className="mt-7 space-y-4">
-              {EXPERIENCE.map((e) => (
-                <li
-                  key={e}
-                  className="flex gap-3 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground sm:text-base"
-                >
-                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
-                  {e}
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </Section>
-
-
+        
         {/* Portfolio / Work Grid */}
         <Section id="work" index="04" title="Portfolio" subtitle="Recent Case Studies">
           <Reveal className="max-w-2xl text-lg leading-relaxed text-muted-foreground">
@@ -390,7 +340,56 @@ function Index() {
                 </div>
               </Reveal>
             ))}
+          </div>
+        </Section>
 
+
+        {/* Experience */}
+        <Section id="experience" index="03" title="Experience">
+          <Reveal className="shadow-card rounded-3xl border border-border bg-card p-6 sm:p-9">
+            <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4 sm:flex sm:items-center sm:justify-between">
+              <div className="min-w-0">
+                <h3 className="text-2xl font-bold sm:text-3xl">UI/UX Design Intern</h3>
+                <p className="mt-1 text-muted-foreground">Engineer Sahab Education</p>
+              </div>
+              <span className="shrink-0 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+                6 Months
+              </span>
+            </div>
+            <ul className="mt-7 space-y-4">
+              {EXPERIENCE.map((e) => (
+                <li
+                  key={e}
+                  className="flex gap-3 border-t border-border pt-4 text-sm leading-relaxed text-muted-foreground sm:text-base"
+                >
+                  <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                  {e}
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </Section>
+
+                {/* Skills */}
+        <Section id="skills" index="02" title="Skills">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {SKILLS.map((s, i) => (
+              <Reveal
+                key={s.group}
+                delay={i * 80}
+                className="shadow-card rounded-2xl border border-border bg-card p-6 transition-transform hover:-translate-y-1"
+              >
+                <h3 className="text-lg font-bold">{s.group}</h3>
+                <ul className="mt-4 space-y-2.5">
+                  {s.items.map((it) => (
+                    <li key={it} className="flex gap-2.5 text-sm text-muted-foreground">
+                      <span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+                      {it}
+                    </li>
+                  ))}
+                </ul>
+              </Reveal>
+            ))}
           </div>
         </Section>
 
