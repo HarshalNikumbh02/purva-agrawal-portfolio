@@ -415,7 +415,7 @@ function Index() {
             </button>
           </Reveal>
           <Reveal delay={160}>
-            <ul className="mt-12 grid gap-4 border-t border-border pt-8 sm:grid-cols-3">
+            <ul className="mt-12 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:flex-wrap sm:gap-10">
               <ContactItem icon={<MapPin className="size-4" />} text="Pune, Maharashtra, India" />
               <ContactItem
                 icon={<Phone className="size-4" />}
@@ -429,11 +429,13 @@ function Index() {
               />
             </ul>
           </Reveal>
-          <div className="mt-10 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4">
-            <p className="truncate text-sm text-muted-foreground">
+          
+          {/* Copyright & Socials (Now Left-Aligned) */}
+          <div className="mt-10 flex flex-col items-start gap-6 sm:flex-row sm:items-center">
+            <p className="text-sm text-muted-foreground">
               © {new Date().getFullYear()} Purva Agrawal
             </p>
-            <div className="flex shrink-0 gap-2">
+            <div className="flex shrink-0 gap-3">
               {[
                 { name: "LinkedIn", url: "https://www.linkedin.com/in/purva-agrawalll/" },
                 { name: "Behance", url: "https://www.behance.net/purvaagrawal3" },
