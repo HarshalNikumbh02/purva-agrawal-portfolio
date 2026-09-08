@@ -103,8 +103,8 @@ function AqualogicaCaseStudy() {
         <img src={cs14} alt="The Redesign 6" className="w-full h-auto block" />
         <img src={cs15} alt="The Redesign 7" className="w-full h-auto block" />
         <img src={cs16} alt="The Comparison" className="w-full h-auto block" />
-        {/* Hardcoded Thank You Section */}
-        <div className="flex w-full flex-col items-center justify-center py-24 sm:py-32 text-center px-5">
+       {/* Hardcoded Thank You Section */}
+        <div className="flex w-full flex-col items-center justify-center bg-[#F0F7FF] py-24 sm:py-32 px-5 text-center">
           <h2 className="font-display text-5xl font-bold tracking-tight text-[#0B3C7C] sm:text-7xl">
             Thank You
           </h2>
