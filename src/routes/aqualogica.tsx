@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ArrowUp } from "lucide-react";
 import heroDevices from "@/assets/hero-devices.png";
 
 // Case Study Slices
@@ -18,7 +18,6 @@ import cs13 from "@/assets/cs13.png";
 import cs14 from "@/assets/cs14.png";
 import cs15 from "@/assets/cs15.png";
 import cs16 from "@/assets/cs16.png";
-import cs17 from "@/assets/cs17.png";
 import Purva from "@/assets/Purva.png";
 
 export const Route = createFileRoute("/aqualogica")({
@@ -28,8 +27,8 @@ export const Route = createFileRoute("/aqualogica")({
 function AqualogicaCaseStudy() {
   return (
     <div className="min-h-screen bg-background">
-  {/* Glassmorphism Navigation (Now Fixed to top) */}
-      <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-background/40 px-5 py-4 backdrop-blur-2xl shadow-sm supports-[backdrop-filter]:bg-background/40">
+      {/* Glassmorphism Navigation (Now Fixed to top) */}
+      <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-[#F0F7FF]/40 px-5 py-4 backdrop-blur-2xl shadow-sm supports-[backdrop-filter]:bg-[#F0F7FF]/40">
         <div className="mx-auto max-w-7xl">
           <Link
             to="/"
@@ -41,8 +40,8 @@ function AqualogicaCaseStudy() {
         </div>
       </nav>
 
-      {/* Hero Section (Added extra pt-28 top padding to account for fixed nav) */}
-      <header className="relative overflow-hidden bg-gradient-to-br from-[#E6F0FF] to-[#F4F8FF] px-5 pt-28 pb-16 sm:px-10 sm:pt-36 md:pt-40 md:pb-32">
+      {/* Hero Section (Updated to solid #F0F7FF background) */}
+      <header className="relative overflow-hidden bg-[#F0F7FF] px-5 pt-28 pb-16 sm:px-10 sm:pt-36 md:pt-40 md:pb-32">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-16 lg:flex-row lg:justify-between lg:gap-8">
           <div className="w-full max-w-2xl lg:w-1/2">
             <div className="inline-flex items-center gap-3 rounded-full bg-white/60 py-2 pl-2 pr-5 shadow-sm backdrop-blur-sm">
@@ -64,8 +63,12 @@ function AqualogicaCaseStudy() {
               touchpoints.
             </p>
             <div className="mt-12 flex items-center gap-4">
-              <div className="size-14 shrink-0 rounded-full bg-[#0B62C7] flex items-center justify-center text-white font-bold border-2 border-white shadow-sm overflow-hidden">
-                <img src={Purva} alt="Project Overview" className="w-full h-auto block" />
+              <div className="size-14 shrink-0 overflow-hidden rounded-full border-2 border-white bg-slate-200 shadow-sm">
+                <img 
+                  src={Purva} 
+                  alt="Purva Agrawal" 
+                  className="h-full w-full object-cover" 
+                />
               </div>
               <div>
                 <p className="font-display font-bold text-foreground">Purva Agrawal</p>
@@ -100,7 +103,24 @@ function AqualogicaCaseStudy() {
         <img src={cs14} alt="The Redesign 6" className="w-full h-auto block" />
         <img src={cs15} alt="The Redesign 7" className="w-full h-auto block" />
         <img src={cs16} alt="The Comparison" className="w-full h-auto block" />
-        <img src={cs17} alt="Thank You" className="w-full h-auto block" />
+        {/* Hardcoded Thank You Section */}
+        <div className="flex w-full flex-col items-center justify-center py-24 sm:py-32 text-center px-5">
+          <h2 className="font-display text-5xl font-bold tracking-tight text-[#0B3C7C] sm:text-7xl">
+            Thank You
+          </h2>
+          <p className="mt-4 text-lg font-medium text-slate-500 sm:text-xl">
+            for reviewing my case study.
+          </p>
+          
+          <button 
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="mt-10 inline-flex items-center gap-2 rounded-full border border-[#D4E4FF] bg-white px-8 py-3 text-sm font-bold tracking-wide text-[#0B62C7] shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+          >
+            <ArrowUp className="size-4" />
+            Back to Top
+          </button>
+        </div>
+
       </main>
     </div>
   );
