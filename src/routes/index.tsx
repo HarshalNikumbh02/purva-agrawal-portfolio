@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowDown, ArrowUpRight, Mail, MapPin, Phone, ArrowRight, ExternalLink } from "lucide-react";
-import cs1 from "@/assets/cs1.png";
+import cs1 from "@/assets/Aqualogica/cs1.png";
+import tp1 from "@/assets/Truepick/1.png";
 import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/")({
@@ -94,6 +95,16 @@ const PROJECTS = [
     image: cs1, // Uses your imported cs1 image
     link: "/aqualogica",
     prototype: "https://www.figma.com/proto/okptJeDfBs1RysRHLER8jg/Untitled?node-id=309-14&t=igbHZjSs8QSzuPqC-0&scaling=min-zoom&content-scaling=fixed&page-id=305%3A1477&starting-point-node-id=309%3A14",
+  },
+  {
+    id: "truepick",
+    title: "TruePick App Design",
+    category: "Mobile App Design",
+    description:
+      "A mobile shopping app concept designed to make product information clearer, easier to understand, and simpler to compare.",
+    image: tp1,
+    link: "/truepick",
+    prototype: "", // Leave empty if there is no prototype link yet
   },
   // To add a new case study later, just copy and paste the block above!
 ];

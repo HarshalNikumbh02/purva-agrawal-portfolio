@@ -1,24 +1,24 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUp } from "lucide-react";
-import heroDevices from "@/assets/hero-devices.png";
+import heroDevices from "@/assets/Aqualogica/hero-devices.png";
 
 // Case Study Slices
-import cs2 from "@/assets/cs2.png";
-import cs3 from "@/assets/cs3.png";
-import cs4 from "@/assets/cs4.png";
-import cs5 from "@/assets/cs5.png";
-import cs6 from "@/assets/cs6.png";
-import cs7 from "@/assets/cs7.png";
-import cs8 from "@/assets/cs8.png";
-import cs9 from "@/assets/cs9.png";
-import cs10 from "@/assets/cs10.png";
-import cs11 from "@/assets/cs11.png";
-import cs12 from "@/assets/cs12.png";
-import cs13 from "@/assets/cs13.png";
-import cs14 from "@/assets/cs14.png";
-import cs15 from "@/assets/cs15.png";
-import cs16 from "@/assets/cs16.png";
-import Purva from "@/assets/Purva.png";
+import cs2 from "@/assets/Aqualogica/cs2.png";
+import cs3 from "@/assets/Aqualogica/cs3.png";
+import cs4 from "@/assets/Aqualogica/cs4.png";
+import cs5 from "@/assets/Aqualogica/cs5.png";
+import cs6 from "@/assets/Aqualogica/cs6.png";
+import cs7 from "@/assets/Aqualogica/cs7.png";
+import cs8 from "@/assets/Aqualogica/cs8.png";
+import cs9 from "@/assets/Aqualogica/cs9.png";
+import cs10 from "@/assets/Aqualogica/cs10.png";
+import cs11 from "@/assets/Aqualogica/cs11.png";
+import cs12 from "@/assets/Aqualogica/cs12.png";
+import cs13 from "@/assets/Aqualogica/cs13.png";
+import cs14 from "@/assets/Aqualogica/cs14.png";
+import cs15 from "@/assets/Aqualogica/cs15.png";
+import cs16 from "@/assets/Aqualogica/cs16.png";
+import Purva from "@/assets/Aqualogica/Purva.png";
 
 export const Route = createFileRoute("/aqualogica")({
   component: AqualogicaCaseStudy,

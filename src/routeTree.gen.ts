@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AqualogicaRouteImport } from './routes/aqualogica'
+import { Route as TruepickRouteImport } from './routes/truepick'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +23,40 @@ const AqualogicaRoute = AqualogicaRouteImport.update({
   path: '/aqualogica',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TruepickRoute = TruepickRouteImport.update({
+  id: '/truepick',
+  path: '/truepick',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/aqualogica': typeof AqualogicaRoute
+  '/truepick': typeof TruepickRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/aqualogica': typeof AqualogicaRoute
+  '/truepick': typeof TruepickRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/aqualogica': typeof AqualogicaRoute
+  '/truepick': typeof TruepickRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/aqualogica'
+  fullPaths: '/' | '/aqualogica' | '/truepick'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/aqualogica'
-  id: '__root__' | '/' | '/aqualogica'
+  to: '/' | '/aqualogica' | '/truepick'
+  id: '__root__' | '/' | '/aqualogica' | '/truepick'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AqualogicaRoute: typeof AqualogicaRoute
+  TruepickRoute: typeof TruepickRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +75,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AqualogicaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/truepick': {
+      id: '/truepick'
+      path: '/truepick'
+      fullPath: '/truepick'
+      preLoaderRoute: typeof TruepickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AqualogicaRoute: AqualogicaRoute,
+  TruepickRoute: TruepickRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
