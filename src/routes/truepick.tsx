@@ -2,26 +2,26 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUp } from "lucide-react"; // <-- Added ArrowUp
 
 
-import img1 from "@/assets/truepick/1.png";
-import img2 from "@/assets/truepick/2.png";
-import img3 from "@/assets/truepick/3.png";
-import img4 from "@/assets/truepick/4.png";
-import img5 from "@/assets/truepick/5.png";
-import img6 from "@/assets/truepick/6.png";
-import img7 from "@/assets/truepick/7.png";
-import img8 from "@/assets/truepick/8.png";
-import img9 from "@/assets/truepick/9.png";
-import img10 from "@/assets/truepick/10.png";
-import img11 from "@/assets/truepick/11.png";
-import img12 from "@/assets/truepick/12.png";
-import img13 from "@/assets/truepick/13.png";
-import img14 from "@/assets/truepick/14.png";
-import img15 from "@/assets/truepick/15.png";
-import img16 from "@/assets/truepick/16.png";
-import img17 from "@/assets/truepick/17.png";
-import img18 from "@/assets/truepick/18.png";
-import img19 from "@/assets/truepick/19.png";
-import img20 from "@/assets/truepick/20.png";
+import img1 from "@/assets/Truepick/1.png";
+import img2 from "@/assets/Truepick/2.png";
+import img3 from "@/assets/Truepick/3.png";
+import img4 from "@/assets/Truepick/4.png";
+import img5 from "@/assets/Truepick/5.png";
+import img6 from "@/assets/Truepick/6.png";
+import img7 from "@/assets/Truepick/7.png";
+import img8 from "@/assets/Truepick/8.png";
+import img9 from "@/assets/Truepick/9.png";
+import img10 from "@/assets/Truepick/10.png";
+import img11 from "@/assets/Truepick/11.png";
+import img12 from "@/assets/Truepick/12.png";
+import img13 from "@/assets/Truepick/13.png";
+import img14 from "@/assets/Truepick/14.png";
+import img15 from "@/assets/Truepick/15.png";
+import img16 from "@/assets/Truepick/16.png";
+import img17 from "@/assets/Truepick/17.png";
+import img18 from "@/assets/Truepick/18.png";
+import img19 from "@/assets/Truepick/19.png";
+import img20 from "@/assets/Truepick/20.png";
 
 export const Route = createFileRoute("/truepick")({
   component: TruePickCaseStudy,
