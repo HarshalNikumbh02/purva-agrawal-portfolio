@@ -74,13 +74,13 @@ function TruePickCaseStudy() {
       </main>
 
       {/* Back to Top Button */}
-      <button
-        onClick={scrollToTop}
-        className="fixed bottom-8 right-8 z-50 flex size-12 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-xl transition-all hover:-translate-y-1 hover:shadow-2xl"
-        aria-label="Back to top"
-      >
-        <ArrowUp className="size-5" />
-      </button>
+      <button 
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            className="mt-10 inline-flex items-center gap-2 rounded-full border border-[#D4E4FF] bg-white px-8 py-3 text-sm font-bold tracking-wide text-[#0B62C7] shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+          >
+            <ArrowUp className="size-4" />
+            Back to Top
+          </button>
     </div>
   );
 }
