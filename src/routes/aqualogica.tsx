@@ -28,16 +28,19 @@ function AqualogicaCaseStudy() {
   return (
     <div className="min-h-screen bg-[#F0F7FF]">
       {/* Glassmorphism Navigation (Now Fixed to top) */}
-      <nav className="fixed inset-x-0 top-0 z-50 border-b border-border/40 bg-[#F0F7FF]/40 px-5 py-4 backdrop-blur-2xl shadow-sm supports-[backdrop-filter]:bg-[#F0F7FF]/40">
-        <div className="mx-auto max-w-7xl">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-foreground/80 transition-all hover:text-foreground hover:translate-x-1"
-          >
-            <ArrowLeft className="size-4" />
-            Back to Portfolio
-          </Link>
+      {/* Top Navigation Bar */}
+      <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-border bg-card/85 px-6 py-4 backdrop-blur-md">
+        <Link
+          to="/"
+          className="group flex w-36 items-center gap-2 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        >
+          <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" />
+          Back to Portfolio
+        </Link>
+        <div className="font-display text-sm font-bold tracking-wider text-foreground text-center">
+          Aqualogica Case Study
         </div>
+        <div className="w-36" /> {/* Hidden spacer to keep the title perfectly centered */}
       </nav>
 
       {/* Hero Section (Updated to solid #F0F7FF background) */}
@@ -112,13 +115,13 @@ function AqualogicaCaseStudy() {
             for reviewing my case study.
           </p>
           
-          <button 
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="mt-10 inline-flex items-center gap-2 rounded-full border border-[#D4E4FF] bg-white px-8 py-3 text-sm font-bold tracking-wide text-[#0B62C7] shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
-          >
-            <ArrowUp className="size-4" />
-            Back to Top
-          </button>
+            <button 
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+              className="mt-10 inline-flex items-center gap-2 rounded-full border border-[#D4E4FF] bg-white px-8 py-3 text-sm font-bold tracking-wide text-[#0B62C7] shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+            >
+              <ArrowUp className="size-4" />
+              Back to Top
+            </button>
         </div>
 
       </main>

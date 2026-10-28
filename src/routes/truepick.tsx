@@ -1,8 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowUp } from "lucide-react"; // <-- Added ArrowUp
 
-// Importing all 20 images 
-// (Make sure "truepick" exactly matches your folder capitalization!)
+
 import img1 from "@/assets/truepick/1.png";
 import img2 from "@/assets/truepick/2.png";
 import img3 from "@/assets/truepick/3.png";
@@ -25,15 +24,30 @@ import img19 from "@/assets/truepick/19.png";
 import img20 from "@/assets/truepick/20.png";
 
 export const Route = createFileRoute("/truepick")({
-  head: () => ({
-    meta: [{ title: "TruePick UI/UX Case Study — Purva Agrawal" }],
-  }),
   component: TruePickCaseStudy,
 });
 
 const IMAGES = [
-  img1, img2, img3, img4, img5, img6, img7, img8, img9, img10,
-  img11, img12, img13, img14, img15, img16, img17, img18, img19, img20
+  img1,
+  img2,
+  img3,
+  img4,
+  img5,
+  img6,
+  img7,
+  img8,
+  img9,
+  img10,
+  img11,
+  img12,
+  img13,
+  img14,
+  img15,
+  img16,
+  img17,
+  img18,
+  img19,
+  img20,
 ];
 
 function TruePickCaseStudy() {
@@ -73,14 +87,15 @@ function TruePickCaseStudy() {
         </div>
       </main>
 
-      {/* Back to Top Button */}
-      <button 
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="mt-10 inline-flex items-center gap-2 rounded-full border border-[#D4E4FF] bg-white px-8 py-3 text-sm font-bold tracking-wide text-[#0B62C7] shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
-          >
-            <ArrowUp className="size-4" />
-            Back to Top
-          </button>
+      <div className="flex w-full justify-center pb-12 pt-8">
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          className="mt-10 inline-flex items-center gap-2 rounded-full border border-[#D4E4FF] bg-white px-8 py-3 text-sm font-bold tracking-wide text-[#0B62C7] shadow-sm transition-all hover:-translate-y-1 hover:shadow-md"
+        >
+          <ArrowUp className="size-4" />
+          Back to Top
+        </button>
+      </div>
     </div>
   );
 }
