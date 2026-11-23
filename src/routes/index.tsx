@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portfolio of Purva Agrawal, a junior UI/UX designer in Pune, India — research-backed Figma interfaces, design systems and a full Aqualogica × KwikPass case study.",
+          "Portfolio of Purva Agrawal, a junior UI/UX designer in Indore, Madhya Pradesh, India — research-backed Figma interfaces, design systems and a full Aqualogica × KwikPass case study.",
       },
       { property: "og:title", content: "Purva Agrawal — Junior UI/UX Designer" },
       {
@@ -157,8 +157,8 @@ function Index() {
   };
   // Instantly loaded stats (No backend needed!)
   const stats = [
-    { label: "Case Studies", value: "1" },
-    { label: "User Interviews", value: "5+" },
+    { label: "Case Studies", value: "3" },
+    { label: "User Interviews", value: "30+" },
     { label: "Design Tools", value: "Figma" },
   ];
   const isLoading = false;
@@ -279,7 +279,7 @@ function Index() {
               </p>
             </Reveal>
             <Reveal delay={120} className="space-y-4">
-              <InfoRow label="Based in" value="Pune, Maharashtra, India" />
+              <InfoRow label="Based in" value="Inodre, Madhya Pradesh, India" />
               <InfoRow label="Focus" value="Product UI, design systems, UX research" />
               <InfoRow label="Availability" value="Open to junior design roles" />
             </Reveal>
@@ -453,7 +453,7 @@ function Index() {
               <div className="flex flex-col gap-6">
                 <div className="flex items-center gap-3 text-sm text-muted-foreground">
                   <MapPin className="size-4 text-accent" />
-                  Pune, Maharashtra, India
+                  Indore, Madhya Pradesh, India
                 </div>
                 <p className="text-sm text-muted-foreground">
                   © {new Date().getFullYear()} Purva Agrawal
