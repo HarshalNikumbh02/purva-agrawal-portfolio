@@ -1,0 +1,10 @@
+<footer class="site-footer">
+  <div class="wrap site-footer__row">
+    <p>{{ profile.name }}, {{ profile.role }}{% if profile.location %}<br>{{ profile.location }}{% endif %}</p>
+    <ul class="link-list" aria-label="Contact and profiles">
+      <li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>
+      {% for link in social_links %}<li><a href="{{ link.url }}" rel="me noopener">{{ link.label }}</a></li>{% endfor %}
+      <li><a href="{% url 'resume' %}">Resume</a></li>
+    </ul>
+  </div>
+</footer>

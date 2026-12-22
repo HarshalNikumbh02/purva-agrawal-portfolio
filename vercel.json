@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "django",
+  "installCommand": null,
+  "buildCommand": "python build.py",
+  "outputDirectory": null,
+  "regions": ["sin1"],
+  "functions": { "config/wsgi.py": { "maxDuration": 30 } }
+}

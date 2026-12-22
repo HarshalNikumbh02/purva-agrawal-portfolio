@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="wrap site-header__row">
+    <a class="wordmark" href="{% url 'home' %}" aria-label="{{ profile.name }}, home">{% include "components/monogram.html" %}<span class="wordmark__name">{{ profile.name }}</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        {% with name=request.resolver_match.url_name %}
+        <li><a href="{% url 'work' %}" {% if name == 'work' %}aria-current="page"{% elif name == 'project' %}aria-current="true"{% endif %}>Work</a></li>
+        <li><a href="{% url 'about' %}" {% if name == 'about' %}aria-current="page"{% endif %}>About</a></li>
+        <li><a href="{% url 'resume' %}" {% if name == 'resume' %}aria-current="page"{% endif %}>Resume</a></li>
+        <li><a href="{% url 'contact' %}" {% if name == 'contact' %}aria-current="page"{% endif %}>Contact</a></li>
+        {% endwith %}
+      </ul>
+    </nav>
+  </div>
+</header>

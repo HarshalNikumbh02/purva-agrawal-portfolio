@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{% if current %}{{ current.name }} projects{% else %}Work{% endif %} by {{ profile.name }}{% endblock %}
+{% block og_title %}Work by {{ profile.name }}{% endblock %}
+{% block description %}UI/UX design work by {{ profile.name }}: shopping, e-commerce, education, scheduling, identification and home maintenance products.{% endblock %}
+{% block content %}
+<div class="wrap page-head"><h1>Work</h1><p class="lead">Client, independent and group projects. Each one opens into its own page.</p></div>
+<div class="wrap">
+  <nav aria-label="Filter projects by category">
+    <ul class="filters">
+      <li><a href="{% url 'work' %}" {% if not current %}aria-current="true"{% endif %}>All</a></li>
+      {% for c in categories %}<li><a href="?category={{ c.slug }}" {% if current == c %}aria-current="true"{% endif %}>{{ c.name }}</a></li>{% endfor %}
+    </ul>
+  </nav>
+  {% if projects %}<div class="tiles tiles--work{% if projects|length < 3 %} tiles--few{% endif %}">{% for project in projects %}{% include "components/project_tile.html" with heading="h2" %}{% endfor %}</div>
+  {% elif not explorations %}<p>No projects are published yet.</p>{% endif %}
+  {% if explorations %}
+  <section class="section" aria-labelledby="explore"><div class="section__head"><h2 id="explore">Design explorations</h2><p>Small assignments and practice pieces.</p></div>
+    <div class="explorations">{% for project in explorations %}<a class="exploration" href="{{ project.get_absolute_url }}"><span class="exploration__cover">{% include "components/cover.html" with sizes="(min-width: 768px) 33vw, 100vw" lazy=True %}</span><strong>{{ project.title }}</strong><span>{{ project.subtitle }}</span></a>{% endfor %}</div></section>
+  {% endif %}
+  {% if profile.work_note and not current %}<p class="work-note">{{ profile.work_note }}</p>{% endif %}
+</div>
+{% include "components/contact_band.html" %}
+{% endblock %}

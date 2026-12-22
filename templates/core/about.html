@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}About {{ profile.name }}, {{ profile.role }}{% endblock %}{% block og_title %}About {{ profile.name }}{% endblock %}
+{% block description %}How {{ profile.name }} moved from computer applications to UI/UX design, with education, experience, skills and certifications.{% endblock %}
+{% block content %}
+<div class="wrap about-top{% if profile.photo %} about-top--photo{% endif %}">
+  <h1 class="statement">{{ profile.about_lead }}</h1>
+  {% if profile.photo %}<div class="portrait">{% responsive_image profile.photo profile.photo_alt "(min-width: 992px) 36vw, 90vw" False %}</div>{% endif %}
+  <div class="prose about-top__body">{{ profile.about_body|linebreaks }}</div>
+</div>
+{% if profile.principles %}
+<section class="section principles" aria-labelledby="ph"><div class="wrap"><h2 id="ph">What I design by</h2>
+  <dl class="points">{% for p in profile.principles %}<div><dt>{{ p.title }}</dt><dd>{{ p.detail }}</dd></div>{% endfor %}</dl></div></section>
+{% endif %}
+<section class="section wrap" aria-labelledby="ex"><h2 id="ex">Experience</h2>{% include "components/roles.html" with show_projects=True %}</section>
+<section class="section wrap" aria-labelledby="ed"><h2 id="ed">Education and training</h2>{% include "components/credentials.html" %}</section>
+<section class="section wrap" aria-labelledby="sk"><h2 id="sk">Skills</h2>{% include "components/skills.html" %}</section>
+{% include "components/contact_band.html" %}
+{% endblock %}

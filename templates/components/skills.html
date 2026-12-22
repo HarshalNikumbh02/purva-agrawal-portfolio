@@ -1,0 +1,5 @@
+<dl class="skills">
+  {% for group in skill_groups %}
+  <div class="skills__row"><dt>{{ group.name }}</dt><dd>{% if group.description %}<p>{{ group.description }}</p>{% endif %}<ul>{% for skill in group.skills.all %}<li>{{ skill.name }}</li>{% endfor %}</ul></dd></div>
+  {% endfor %}
+</dl>

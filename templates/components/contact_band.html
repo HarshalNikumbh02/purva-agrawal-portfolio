@@ -1,0 +1,9 @@
+<section class="band" aria-labelledby="band-title">
+  <div class="wrap band__row">
+    <h2 id="band-title">Have a role or a project in mind?</h2>
+    <div>
+      {% if profile.availability %}<p>{{ profile.availability }}</p>{% endif %}
+      <div class="actions"><a class="btn btn--light" href="{% url 'contact' %}">Contact me</a><a class="btn btn--line-light" href="{% url 'resume' %}">View resume</a></div>
+    </div>
+  </div>
+</section>

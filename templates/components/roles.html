@@ -1,0 +1,15 @@
+<ol class="roles">
+{% for role in roles %}
+  <li class="role">
+    <div class="role__head"><h3>{{ role.title }}</h3><p>{{ role.organisation }}</p><p class="role__dates">{{ role.dates }}</p></div>
+    <div class="role__body">
+      <ul>{% for b in role.bullet_list %}<li>{{ b }}</li>{% endfor %}</ul>
+      {% if show_projects and role.visible_projects %}
+      <h4>Client projects</h4>
+      {% for p in role.visible_projects %}
+      <div class="client"><h5>{{ p.title }}</h5><p class="role__dates">{{ p.dates }}</p>{% for b in p.bullet_list %}<p>{{ b }}</p>{% endfor %}</div>
+      {% endfor %}{% endif %}
+    </div>
+  </li>
+{% endfor %}
+</ol>

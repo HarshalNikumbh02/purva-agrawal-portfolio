@@ -1,0 +1,34 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Contact {{ profile.name }}, {{ profile.role }}{% endblock %}{% block og_title %}Contact {{ profile.name }}{% endblock %}
+{% block description %}Contact {{ profile.name }} about UI/UX design roles, internships and projects.{% endblock %}
+{% block content %}
+<div class="wrap contact">
+  <div class="contact__intro">
+    <h1>Let’s talk</h1>
+    <p class="lead">Tell me about the role or the problem you’re working on. {{ profile.availability }}</p>
+    <ul class="contact__links">
+      <li><span>Email</span><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li>
+      {% for l in social_links %}<li><span>{{ l.label }}</span><a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.description|default:l.label }}<span class="visually-hidden"> on {{ l.label }} (opens in a new tab)</span></a></li>{% endfor %}
+    </ul>
+  </div>
+  <div class="contact__form" id="form">
+  {% if read_only %}
+    <div class="notice notice--ok"><div><h2>Email is the best way to reach me</h2><p>Write to <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>.</p></div></div>
+  {% elif done %}
+    <div class="notice notice--ok" role="status" tabindex="-1" data-focus>{% icon "check" %}<div><h2>Thank you, {{ done.name }}</h2>
+      <p>{% if done.emailed %}Your message has been sent to my email.{% else %}Your message is saved where I read my enquiries.{% endif %} If it’s urgent, email me at <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>.</p></div></div>
+  {% else %}
+    <form method="post" action="{% url 'contact' %}#form" novalidate>{% csrf_token %}
+      {% if form.errors %}<div class="notice notice--error" role="alert" tabindex="-1" data-focus>{% icon "circle-alert" %}<div>
+        {% if form.non_field_errors %}{% for e in form.non_field_errors %}<p>{{ e }}</p>{% endfor %}{% else %}<h2>Your message wasn’t sent yet</h2><ul>{% for field in form.visible_fields %}{% for e in field.errors %}<li><a href="#{{ field.id_for_label }}">{{ e }}</a></li>{% endfor %}{% endfor %}</ul>{% endif %}</div></div>{% endif %}
+      {% for field in form.visible_fields %}{% if field.name != "website" %}
+      <div class="field{% if field.errors %} field--error{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.errors %}<p class="field__error" id="{{ field.name }}-error">{{ field.errors.0 }}</p>{% endif %}</div>
+      {% endif %}{% endfor %}
+      <div class="hp" aria-hidden="true"><label for="id_website">Leave this field empty</label><input type="text" name="website" id="id_website" tabindex="-1" autocomplete="off"></div>
+      {{ form.opened }}
+      <button class="btn" type="submit">Send message</button>
+    </form>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}

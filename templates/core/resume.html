@@ -1,0 +1,23 @@
+{% extends "base.html" %}{% load ui %}
+{% block title %}Resume of {{ profile.name }}, {{ profile.role }}{% endblock %}{% block og_title %}Resume of {{ profile.name }}{% endblock %}
+{% block description %}Resume of {{ profile.name }}: UI/UX experience, portfolio projects, skills, education and certifications. Read online or download the PDF.{% endblock %}
+{% block content %}
+<div class="wrap page-head resume-head"><h1>Resume</h1>
+  {% if resume %}<div class="actions"><a class="btn" href="{% url 'resume-download' %}">{% icon "download" %}Download resume</a><a class="btn btn--line" href="{% url 'resume-view' %}" target="_blank" rel="noopener">{% icon "file-text" %}View PDF<span class="visually-hidden"> (opens in a new tab)</span></a></div>{% endif %}
+</div>
+<div class="wrap"><div class="sheet">
+  <header class="sheet__head"><h2>{{ profile.name }}</h2><p>{{ profile.role }}</p>
+    <ul>{% if profile.phone %}<li><a href="tel:+91{{ profile.phone }}">{{ profile.phone }}</a></li>{% endif %}<li><a href="mailto:{{ profile.email }}">{{ profile.email }}</a></li><li>{{ profile.location }}</li>{% for l in social_links %}{% if l.show_on_resume %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endif %}{% endfor %}</ul></header>
+  <section><h2>Professional Summary</h2><p>{{ profile.summary }}</p></section>
+  <section><h2>Experience</h2>
+    {% for role in roles %}<div class="entry"><div class="entry__top"><h3>{{ role.title }}, <span>{{ role.organisation }}</span></h3><p>{{ role.dates }}</p></div>
+      <ul>{% for b in role.bullet_list %}<li>{{ b }}</li>{% endfor %}</ul>
+      {% if role.visible_projects %}<div class="entry__sub"><h4>Client Projects</h4>{% for p in role.visible_projects %}<div class="entry"><div class="entry__top"><h5>{{ p.title }}</h5><p>{{ p.dates }}</p></div><ul>{% for b in p.bullet_list %}<li>{{ b }}</li>{% endfor %}</ul></div>{% endfor %}</div>{% endif %}
+    </div>{% endfor %}</section>
+  {% if projects %}<section><h2>Portfolio Projects</h2>
+    {% for p in projects %}<div class="entry"><div class="entry__top"><h3><a href="{{ p.get_absolute_url }}">{{ p.title }}</a>, <span>{{ p.subtitle }}</span></h3><p>{{ p.date_label }}</p></div><ul><li>{{ p.resume_text|default:p.summary }}</li></ul></div>{% endfor %}</section>{% endif %}
+  <section><h2>Core Skills</h2><dl class="sheet__skills">{% for g in skill_groups %}<div><dt>{{ g.name }}</dt><dd>{% for s in g.skills.all %}{{ s.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endfor %}</dl></section>
+  <section><h2>Education</h2>{% for e in education %}<div class="entry__top"><h3>{{ e.qualification }}, <span>{{ e.institution }}</span></h3><p>{{ e.dates }}</p></div>{% endfor %}</section>
+  <section><h2>Certifications</h2>{% for c in certifications %}<div class="entry__top"><h3>{% if c.url %}<a href="{{ c.url }}">{{ c.name }}</a>{% else %}{{ c.name }}{% endif %}, <span>{{ c.issuer }}</span></h3><p>{{ c.dates }}</p></div>{% endfor %}</section>
+</div></div>
+{% endblock %}

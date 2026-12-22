@@ -1,0 +1,15 @@
+{# One project: the whole tile is a single link. The frame label and size tag echo a selected frame in Figma. #}
+<article class="tile {{ size }}">
+  <a class="tile__link" href="{{ project.get_absolute_url }}">
+    <div class="tile__frame" data-frame>
+      <span class="tile__label" aria-hidden="true">{{ project.title }}</span>
+      <div class="tile__cover" style="view-transition-name: cover-{{ project.slug }}">{% include "components/cover.html" with sizes="(min-width: 992px) 60vw, 100vw" lazy=True %}</div>
+      <span class="tile__size" aria-hidden="true" data-size></span>
+    </div>
+    <div class="tile__text">
+      <{{ heading|default:"h3" }} class="tile__title">{{ project.title }}</{{ heading|default:"h3" }}>
+      <p class="tile__headline">{{ project.headline }}</p>
+      <p class="tile__meta">{{ project.project_type }}{% if project.date_label %}, {% if project.date_label == "Ongoing" %}ongoing{% else %}{{ project.date_label }}{% endif %}{% endif %}</p>
+    </div>
+  </a>
+</article>

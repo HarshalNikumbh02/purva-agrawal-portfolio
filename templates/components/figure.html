@@ -1,0 +1,4 @@
+{% load ui static %}<figure class="shot shot--{{ item.frame }}">
+  <a href="{{ item.image.url }}" class="shot__link" data-zoom aria-label="Enlarge image: {{ item.alt }}">{% responsive_image item.image item.alt "(min-width: 992px) 60vw, 100vw" True %}</a>
+  {% if item.caption %}<figcaption>{{ item.caption }}</figcaption>{% endif %}
+</figure>

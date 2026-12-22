@@ -1,3 +1,7 @@
-fastapi
-uvicorn
-pydantic
+Django>=5.2,<5.3
+dj-database-url>=3.0,<4
+gunicorn>=23
+Pillow>=11
+psycopg[binary]>=3.2,<4
+whitenoise>=6.9,<7
+vercel-blob>=0.6.5,<0.7

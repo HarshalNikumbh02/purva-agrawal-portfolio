@@ -1,0 +1,33 @@
+{% load static ui %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}{{ profile.name }}, {{ profile.role }}{% endblock %}</title>
+<meta name="description" content="{% block description %}{{ profile.seo_description }}{% endblock %}">
+<meta name="theme-color" content="#FAF9F6">
+{% block robots %}<link rel="canonical" href="{{ canonical_url }}">{% endblock %}
+<meta property="og:type" content="{% block og_type %}website{% endblock %}">
+<meta property="og:site_name" content="{{ profile.name }}">
+<meta property="og:title" content="{% block og_title %}{{ profile.name }}, {{ profile.role }}{% endblock %}">
+<meta property="og:description" content="{% block og_description %}{{ profile.seo_description }}{% endblock %}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:image" content="{% block og_image %}{{ site_root }}{% static 'img/og.png' %}{% endblock %}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="{% static 'img/favicon.svg' %}" type="image/svg+xml">
+<link rel="icon" href="{% static 'img/favicon-32.png' %}" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{% static 'img/apple-touch-icon.png' %}">
+<link rel="preload" href="{% static 'fonts/petrona-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{% static 'fonts/hanken-grotesk-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{% static 'css/site.css' %}">
+<script>document.documentElement.classList.add("js")</script>
+<script src="{% static 'js/site.js' %}" defer></script>
+{% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+<a class="skip" href="#main">Skip to content</a>
+{% include "components/header.html" %}
+<main id="main" tabindex="-1">{% block content %}{% endblock %}</main>
+{% include "components/footer.html" %}
+</body>
+</html>

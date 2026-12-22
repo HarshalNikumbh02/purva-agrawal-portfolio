@@ -1,0 +1,79 @@
+{% extends "base.html" %}{% load ui static %}
+{% block title %}{{ project.seo_title|default:project.title }}{% if not project.seo_title %}, {{ project.subtitle }}{% endif %}{% endblock %}
+{% block og_title %}{{ project.title }}, {{ project.subtitle }}{% endblock %}
+{% block description %}{{ project.seo_description|default:project.headline }}{% endblock %}
+{% block og_description %}{{ project.seo_description|default:project.headline }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_image %}{% if project.cover %}{% if project.cover.url|slice:":4" != "http" %}{{ site_root }}{% endif %}{{ project.cover.url }}{% else %}{{ site_root }}{% static 'img/og.png' %}{% endif %}{% endblock %}
+{% block robots %}{% if project.status == "published" %}{{ block.super }}{% else %}<meta name="robots" content="noindex">{% endif %}{% endblock %}
+{% block head %}<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"{{ project.title|escapejs }}: {{ project.subtitle|escapejs }}","description":"{{ project.headline|escapejs }}","url":"{{ canonical_url }}","creator":{"@type":"Person","name":"{{ profile.name|escapejs }}"}}</script>{% endblock %}
+{% block content %}
+{% if project.status != "published" %}<p class="draft-bar" role="status">Draft preview. Only you can see this page while you’re signed in to the admin.</p>{% endif %}
+<article class="case" style="--tint:{{ project.tint }};--ink:{{ project.ink }}">
+  <div class="case-top">
+  <header class="wrap case-head">
+    <a class="more more--back" href="{% url 'work' %}">All projects</a>
+    <h1>{{ project.title }}</h1>
+    <p class="case-head__sub">{{ project.subtitle }}</p>
+    <p class="case-head__headline">{{ project.headline }}</p>
+  </header>
+  <figure class="wrap case-cover">
+    <div class="case-cover__frame" style="view-transition-name: cover-{{ project.slug }}">{% include "components/cover.html" with sizes="100vw" lazy=False %}</div>
+    {% if not project.cover %}<figcaption>Cover illustration, not a screenshot.</figcaption>{% endif %}
+  </figure>
+  </div>
+  <div class="wrap case-intro">
+    <div class="case-intro__text">
+      <p class="lead">{{ project.summary }}</p>
+      {% if project.contribution %}<div class="mine"><h2>My part</h2><p>{{ project.contribution }}</p></div>{% endif %}
+      {% if project.external_url %}<a class="btn" href="{{ project.external_url }}" target="_blank" rel="noopener">{{ project.external_label }}{% icon "external-link" %}<span class="visually-hidden"> (opens in a new tab)</span></a>{% endif %}
+    </div>
+    <dl class="facts">
+      <div><dt>Project</dt><dd>{{ project.project_type }}</dd></div>
+      {% if project.role %}<div><dt>Role</dt><dd>{{ project.role }}</dd></div>{% endif %}
+      {% if project.date_label %}<div><dt>Date</dt><dd>{{ project.date_label }}{% if project.duration %}, {{ project.duration }}{% endif %}</dd></div>{% endif %}
+      {% if project.tools %}<div><dt>Tools</dt><dd>{{ project.tools }}</dd></div>{% endif %}
+      {% if project.categories.all %}<div><dt>Area</dt><dd>{% for c in project.categories.all %}{{ c.name }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+      {% if project.disclaimer %}<div><dt>Note</dt><dd>{{ project.disclaimer }}</dd></div>{% endif %}
+    </dl>
+  </div>
+  {% if sections %}
+  <div class="wrap case-body">
+    <nav class="toc" aria-label="On this page"><ul>{% for s in sections %}<li><a href="#{{ s.anchor }}">{{ s.title }}</a></li>{% endfor %}</ul></nav>
+    <div class="case-body__main">
+    {% for s in sections %}
+      <section class="case-section" id="{{ s.anchor }}" aria-labelledby="{{ s.anchor }}-h">
+        <h2 id="{{ s.anchor }}-h">{{ s.title }}</h2>
+        {% if s.body %}<div class="prose">{{ s.body|linebreaks }}</div>{% endif %}
+        {% if s.kind == "points" %}<dl class="points">{% for r in s.rows %}<div><dt>{{ r.title }}</dt><dd>{{ r.detail }}</dd></div>{% endfor %}</dl>
+        {% elif s.kind == "flow" %}<ol class="flow">{% for r in s.rows %}<li><strong>{{ r.title }}</strong>{% if r.detail %}<span>{{ r.detail }}</span>{% endif %}</li>{% endfor %}</ol>
+        {% elif s.kind == "table" and s.table %}<div class="table"><table aria-labelledby="{{ s.anchor }}-h"><thead><tr>{% for c in s.table.head %}<th scope="col">{{ c }}</th>{% endfor %}</tr></thead><tbody>{% for row in s.table.body %}<tr>{% for c in row %}{% if forloop.first %}<th scope="row">{{ c }}</th>{% else %}<td{% if c == "No" %} class="is-no"{% endif %}>{{ c }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody></table></div>
+        {% elif s.kind == "palette" %}<ul class="palette">{% for c in s.palette %}<li><span style="background:{{ c.hex }}"></span><strong>{{ c.name }}</strong><span class="palette__hex">{{ c.hex }}</span>{{ c.use }}</li>{% endfor %}</ul>{% endif %}
+        {% with items=s.media.all %}
+        {% if s.kind == "compare" and items|length > 1 %}
+          <div class="compare" data-compare>
+            <figure>{% responsive_image items.0.image items.0.alt "(min-width: 992px) 60vw, 100vw" True %}<figcaption>Before</figcaption></figure>
+            <figure class="compare__after">{% responsive_image items.1.image items.1.alt "(min-width: 992px) 60vw, 100vw" True %}<figcaption>After</figcaption></figure>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare before and after">
+          </div>
+        {% elif s.kind == "features" %}
+          <ol class="features">{% for item in items %}<li class="feature feature--{{ item.frame }}">
+            <div class="feature__text"><h3>{{ item.title }}</h3>{{ item.text|linebreaks }}{% if item.principle %}<p class="feature__principle">Principle: {{ item.principle }}</p>{% endif %}</div>
+            <a class="feature__image" href="{{ item.image.url }}" data-zoom aria-label="Enlarge image: {{ item.alt }}">{% responsive_image item.image item.alt "(min-width: 992px) 40vw, 90vw" True %}</a></li>{% endfor %}</ol>
+        {% elif items %}<div class="gallery">{% for item in items %}{% include "components/figure.html" %}{% endfor %}</div>{% endif %}
+        {% endwith %}
+      </section>
+    {% endfor %}
+    {% if loose_media %}<section class="case-section" aria-label="Screens"><h2>Screens</h2><div class="gallery">{% for item in loose_media %}{% include "components/figure.html" %}{% endfor %}</div></section>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+</article>
+{% if next_project %}
+<nav class="next" aria-label="Next project" style="--tint:{{ next_project.tint }};--ink:{{ next_project.ink }}"><a class="wrap next__link" href="{{ next_project.get_absolute_url }}">
+  <span class="next__text"><span class="next__label">Next project</span><span class="next__title">{{ next_project.title }}</span><span>{{ next_project.headline }}</span></span>
+  <span class="next__cover" style="view-transition-name: cover-{{ next_project.slug }}">{% include "components/cover.html" with project=next_project sizes="40vw" lazy=True %}</span>
+</a></nav>
+{% endif %}
+<dialog class="lightbox" aria-label="Enlarged image"><button class="lightbox__close" type="button" aria-label="Close image">{% icon "x" %}</button><img alt=""><p></p></dialog>
+{% endblock %}

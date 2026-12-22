@@ -1,0 +1,17 @@
+@font-face{font-family:"Petrona";src:url("../fonts/petrona-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Hanken Grotesk";src:url("../fonts/hanken-grotesk-latin-wght-normal.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Petrona Fallback";src:local("Georgia");size-adjust:91%;ascent-override:98%;descent-override:28%}
+@font-face{font-family:"Hanken Fallback";src:local("Arial");size-adjust:99%}
+:root{
+  /* Colour. Contrast on ivory: charcoal 15:1, quiet 6.6:1, purple 6.7:1 */
+  --ivory:#FAF9F6;--white:#FFF;--beige:#EDE8E2;--lavender:#E5DDF5;--lavender-pale:#F1ECF9;--purple:#6A4A91;--purple-deep:#533775;--charcoal:#222;--quiet:#5B5660;--line:#D9D3CC;--control:#8A8391;--error:#A3261B;--error-pale:#FBECE9;--ok-pale:#E9F1E4;--ok:#35502F;
+  /* Type */
+  --display:"Petrona","Petrona Fallback",Georgia,serif;--body:"Hanken Grotesk","Hanken Fallback",Arial,sans-serif;
+  --t-hero:clamp(2.2rem,1.05rem + 4.6vw,4.55rem);--t-title:clamp(2.75rem,1.7rem + 4.6vw,6.25rem);--t-1:clamp(2rem,1.5rem + 2.1vw,3.4rem);--t-2:clamp(1.6rem,1.35rem + 1vw,2.25rem);--t-3:clamp(1.3rem,1.2rem + .4vw,1.55rem);--t-lead:clamp(1.15rem,1.08rem + .35vw,1.4rem);--t-body:1.0625rem;--t-small:.9375rem;
+  /* 4px spacing scale */
+  --s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--s7:3rem;--s8:4rem;--s9:6rem;--section:clamp(5rem,3rem + 7vw,9.5rem);--gutter:clamp(1rem,.4rem + 2.6vw,3rem);
+  /* Shape: covers are prints, controls are softer */
+  --r-cover:.375rem;--r-control:.625rem;--r-sheet:.25rem;--lift:0 1.5rem 3rem -1.5rem rgb(60 38 92 / .35);
+  /* Motion */
+  --fast:.16s;--base:.32s;--slow:.8s;--ease:cubic-bezier(.2,.7,.2,1);
+}

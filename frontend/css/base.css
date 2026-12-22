@@ -1,0 +1,24 @@
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.2,1)}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:6rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ivory);color:var(--charcoal);font:400 var(--t-body)/1.6 var(--body);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,p,ul,ol,dl,dd,figure{margin:0;padding:0}ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--display);font-weight:430;letter-spacing:-.018em;line-height:1.08;text-wrap:balance}
+h2{font-size:var(--t-1)}h3{font-size:var(--t-3);line-height:1.2;letter-spacing:-.01em}
+img,svg{display:block;max-width:100%}img{height:auto}
+a{color:var(--purple);text-decoration-thickness:1px;text-underline-offset:.22em}a:hover{text-decoration-thickness:2px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--purple);outline-offset:4px;border-radius:3px}
+main:focus{outline:0}[tabindex="-1"]:focus{outline:0}
+::selection{background:var(--lavender);color:var(--charcoal)}
+.wrap{width:100%;max-width:90rem;margin-inline:auto;padding-inline:var(--gutter)}
+.section{padding-block:calc(var(--section)/2)}.section__head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--s3) var(--s7);margin-bottom:var(--s7)}.section__head p{max-width:26rem;color:var(--quiet)}
+.lead{font-size:var(--t-lead);line-height:1.5;max-width:36rem}
+.prose{max-width:40rem}.prose p+p{margin-top:var(--s4)}
+.statement{font-size:var(--t-1);line-height:1.12;max-width:16ch}
+.visually-hidden{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;z-index:20;top:var(--s3);left:var(--s3);padding:var(--s3) var(--s5);background:var(--charcoal);color:var(--ivory);border-radius:var(--r-control);transform:translateY(-200%)}.skip:focus{transform:none}
+.icon{width:1.2em;height:1.2em;flex:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}@view-transition{navigation:none}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

@@ -1,0 +1,74 @@
+{% extends "base.html" %}{% load static ui %}
+{% block head %}
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"{{ profile.name|escapejs }}","jobTitle":"{{ profile.role|escapejs }}","url":"{{ site_root }}/","email":"mailto:{{ profile.email|escapejs }}","address":{"@type":"PostalAddress","addressLocality":"{{ profile.location|escapejs }}","addressCountry":"IN"},"sameAs":[{% for l in social_links %}"{{ l.url|escapejs }}"{% if not forloop.last %},{% endif %}{% endfor %}]}</script>
+{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <h1>{{ profile.headline }}</h1>
+      <p class="lead">{{ profile.intro }}</p>
+      <div class="actions"><a class="btn" href="#work">Explore my work</a><a class="btn btn--line" href="{% url 'resume' %}">View resume</a></div>
+    </div>
+    <div class="stack" data-stack data-src="{% static 'js/hero.js' %}"
+         data-flow="{% static 'img/hero/flow.svg' %}" data-wireframe="{% static 'img/hero/wireframe.webp' %}"
+         data-components="{% static 'img/hero/components.webp' %}" data-interface="{% static 'img/hero/interface.webp' %}">
+      <div class="stack__stage" aria-hidden="true">
+        <img class="stack__still" src="{% static 'img/hero-stack-900.webp' %}" srcset="{% static 'img/hero-stack-500.webp' %} 500w, {% static 'img/hero-stack-900.webp' %} 900w" sizes="(min-width: 992px) 46vw, 90vw" width="900" height="900" alt="">
+      </div>
+      <div class="stack__control" hidden>
+        <label for="assemble">Put the screen together</label>
+        <div class="stack__slider"><span aria-hidden="true">Idea</span><input id="assemble" type="range" min="0" max="100" value="0" aria-valuetext="Taken apart"><span aria-hidden="true">Interface</span></div>
+      </div>
+      {% if hero_project %}<p class="stack__note">These are real layers from <a href="{{ hero_project.get_absolute_url }}">TruePick</a>: its flow, wireframe, components and final screen.</p>{% endif %}
+    </div>
+  </div>
+</section>
+
+{% if projects %}
+<section class="section wrap" id="work" aria-labelledby="work-title">
+  <div class="section__head"><h2 id="work-title">Selected work</h2><a class="more" href="{% url 'work' %}">See all projects</a></div>
+  <div class="tiles">{% for project in projects %}{% include "components/project_tile.html" %}{% endfor %}</div>
+  {% if more_projects %}
+  <h3 class="index-title">More projects</h3>
+  <ul class="index">{% for p in more_projects %}<li><a href="{{ p.get_absolute_url }}"><strong>{{ p.title }}</strong><span>{{ p.headline }}</span><span class="index__meta">{{ p.project_type }}</span></a></li>{% endfor %}</ul>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="section wrap intro" aria-labelledby="about-title">
+  <h2 id="about-title" class="statement">{{ profile.about_lead }}</h2>
+  <div class="intro__side">
+    {% if profile.photo %}<div class="portrait portrait--small">{% responsive_image profile.photo profile.photo_alt "320px" True %}</div>{% endif %}
+    <div class="prose"><p>{{ profile.about_opening }}</p></div>
+    <a class="more" href="{% url 'about' %}">More about me</a>
+  </div>
+</section>
+
+{% if steps %}
+<section class="section process" aria-labelledby="process-title">
+  <div class="wrap">
+    <div class="section__head"><h2 id="process-title">How a screen comes together</h2><p>The same TruePick product page, at each of the four stages I work through.</p></div>
+    <ol class="steps">
+      {% for step in steps %}
+      <li class="step">
+        <div class="step__art">{% if forloop.counter == 1 %}<img src="{% static 'img/hero/flow.svg' %}" width="664" height="1310" loading="lazy" alt="TruePick user flow, from opening the app to a purchase decision">{% elif forloop.counter == 2 %}<img src="{% static 'img/hero/wireframe.webp' %}" width="664" height="1310" loading="lazy" alt="TruePick product page wireframe">{% elif forloop.counter == 3 %}<img src="{% static 'img/hero/components.webp' %}" width="664" height="1310" loading="lazy" alt="TruePick components: category icons, buttons, navigation and a details table">{% elif forloop.counter == 4 %}<img src="{% static 'img/hero/interface.webp' %}" width="664" height="1310" loading="lazy" alt="Finished TruePick product page with an 82% purchase confidence score">{% endif %}</div>
+        <div><h3>{{ step.title }}</h3><p>{{ step.text }}</p></div>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endif %}
+
+<section class="section wrap" aria-labelledby="skills-title">
+  <h2 id="skills-title">What I can do</h2>
+  {% include "components/skills.html" %}
+</section>
+
+<section class="section wrap" aria-labelledby="exp-title">
+  <div class="section__head"><h2 id="exp-title">Experience</h2><a class="more" href="{% url 'resume' %}">See the full resume</a></div>
+  {% include "components/roles.html" %}
+</section>
+{% include "components/contact_band.html" %}
+{% endblock %}
